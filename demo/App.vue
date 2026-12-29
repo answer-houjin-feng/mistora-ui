@@ -3,7 +3,7 @@ import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref }
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Brush, Check, ChevronRight, Code2, Command, Home, Layers3, Menu, Moon, Palette, Search, Sparkles, Sun, X } from '@lucide/vue'
 import { GlassCard, MistProvider } from '../src'
 import CodeBlock from './CodeBlock.vue'
-import { installCommand, packCommand, packFile, pageKeys, pages, quickStart } from './content'
+import { installCommand, pageKeys, pages, quickStart } from './content'
 import type { Page, View } from './content'
 
 const Playground = defineAsyncComponent(() => import('./Playground.vue'))
@@ -324,11 +324,9 @@ onUnmounted(() => {
             <a class="back-link" href="#home"><ArrowLeft :size="15" /> 返回概览</a>
             <div class="doc-heading"><span class="tile-icon tone-blue"><BookOpen :size="24" /></span><div class="eyebrow section-kicker">GETTING STARTED</div><h1>快速开始</h1><p>安装组件库、引入样式，然后用主题容器包裹你的应用。</p></div>
             <GlassCard class="doc-card start-card">
-              <div class="doc-step"><span>01</span><div><h2>生成本地包</h2><p>当前版本尚未发布到 npm。安装依赖后，在 Mistora UI 仓库根目录生成本地安装包。</p></div><Command :size="22" /></div>
-              <CodeBlock :code="packCommand" language="Mistora UI 仓库 · 终端" />
-              <div class="doc-step"><span>02</span><div><h2>安装到项目</h2><p>把 <code>{{ packFile }}</code> 复制到目标项目根目录并运行下方命令。正式发布后可通过包名 <code>@mistora/ui</code> 安装。</p></div><Command :size="22" /></div>
+              <div class="doc-step"><span>01</span><div><h2>从 npm 安装</h2><p>在项目根目录运行下方命令。如果已安装兼容版本的 Vue 和 Ant Design Vue，只需运行 <code>npm install @mistora/ui</code>。</p></div><Command :size="22" /></div>
               <CodeBlock :code="installCommand" language="目标项目 · 终端" />
-              <div class="doc-step"><span>03</span><div><h2>引入样式与组件</h2><p>只须引入一次全量样式，再按需导入组件。可将此示例复制到项目的 <code>App.vue</code>。</p></div><Layers3 :size="22" /></div>
+              <div class="doc-step"><span>02</span><div><h2>引入样式与组件</h2><p>只须引入一次全量样式，再按需导入组件。可将此示例复制到项目的 <code>App.vue</code>。</p></div><Layers3 :size="22" /></div>
               <CodeBlock :code="quickStart" />
             </GlassCard>
             <a class="next-link" href="#provider">下一节：主题容器 <ArrowRight :size="17" /></a>

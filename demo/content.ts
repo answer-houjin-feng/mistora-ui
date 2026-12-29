@@ -8,7 +8,7 @@ import {
   type LucideIcon,
 } from '@lucide/vue'
 import { componentCatalog, type ComponentCategory, type ComponentKey, type ComponentName } from '@mistora/ui/catalog'
-import { version } from '../package.json'
+import { name, peerDependencies } from '../package.json'
 import { businessApi } from './api/business'
 import { controlsApi } from './api/controls'
 import { feedbackApi } from './api/feedback'
@@ -16,9 +16,7 @@ import { foundationApi } from './api/foundation'
 import { interactionApi } from './api/interaction'
 import { performanceApi } from './api/performance'
 
-export const packFile = `mistora-ui-${version}.tgz`
-export const packCommand = 'npm pack'
-export const installCommand = `pnpm add vue@^3.5.0 ant-design-vue@^4.2.6 ./${packFile}`
+export const installCommand = `npm install ${name} vue@${peerDependencies.vue} ant-design-vue@${peerDependencies['ant-design-vue']}`
 export type Page = ComponentKey
 export type View = 'home' | 'start' | Page
 export const pageKeys = componentCatalog.map(entry => entry.key)

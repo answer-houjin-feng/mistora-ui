@@ -4,25 +4,20 @@
 
 Vue 3 · TypeScript · Ant Design Vue · TanStack Virtual · MIT
 
-![Mistora UI 文档首页，可搜索 50 个玻璃主题组件](./docs/preview.jpg)
-
-## 先试一试
-
-使用 Node.js 24 和 pnpm 10，在当前仓库运行：
-
-```sh
-corepack pnpm install --frozen-lockfile
-corepack pnpm dev
-```
-
-打开 `http://localhost:5174` 体验组件。文档站直接使用本仓库源码，不依赖管理端。
+![Mistora UI 文档首页，可搜索 50 个玻璃主题组件](https://raw.githubusercontent.com/answer-houjin-feng/mistora-ui/main/docs/preview.jpg)
 
 ## 接入项目
 
-正式发布前，从此仓库执行 `npm pack`，将生成的 `mistora-ui-0.2.0.tgz` 复制到目标应用并安装：
+在已有 Vue 3.5 和 Ant Design Vue 4.2.6 或兼容版本的项目中安装：
 
 ```sh
-pnpm add vue@^3.5.0 ant-design-vue@^4.2.6 ./mistora-ui-0.2.0.tgz
+npm install @mistora/ui
+```
+
+新项目可以一起安装依赖：
+
+```sh
+npm install @mistora/ui vue@^3.5.0 ant-design-vue@^4.2.6
 ```
 
 在应用入口导入一次 `@mistora/ui/style.css`。组件通过具名导入使用，无需替换已有的 Ant Design Vue 标签：
@@ -89,6 +84,17 @@ const columns = [{ title: '订单号', dataIndex: 'id', width: 210 }, { title: '
 
 主题基于 Ant Design Vue `ConfigProvider` 和局部 CSS 变量。同一页面可以嵌套多个 `MistProvider`，各自的弹层互不影响。既有页面可以逐个容器迁移；迁移后请检查弹层、深色模式和可读性。
 
+## 本地体验
+
+使用 Node.js 24 和 pnpm 10，在 [Mistora UI 仓库](https://github.com/answer-houjin-feng/mistora-ui) 根目录运行：
+
+```sh
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev
+```
+
+打开 `http://localhost:5174` 体验组件。文档站直接使用本仓库源码，不依赖管理端。
+
 ## 构建与开源发布
 
 ```sh
@@ -101,7 +107,7 @@ node scripts/verify-package.mjs
 
 包格式为 ESM，包含类型声明和显式 CSS 入口。Vue 与 Ant Design Vue 是 peer dependencies，由宿主应用提供。生产包不包含文档站或管理端。
 
-发布前请确认 npm 组织与包名归属，补入实际的 `repository` 网址、版本和变更说明。用新应用安装并测试压缩包，再执行 `npm publish --dry-run` 检查发布清单。仓库 CI 仅验证，不会自动公开发布。
+发布前可在新项目中运行 `npm install /path/to/mistora-ui-0.2.0.tgz` 测试本地包，再在仓库中运行 `npm publish ./mistora-ui-0.2.0.tgz --dry-run` 检查发布清单。仓库 CI 仅验证，不会自动公开发布。
 
 ## 参与开发
 
@@ -109,4 +115,4 @@ node scripts/verify-package.mjs
 
 ## License
 
-本项目代码按 [MIT](./LICENSE) 许可。第三方依赖遵循各自的许可证。
+本项目代码按 [MIT](https://github.com/answer-houjin-feng/mistora-ui/blob/main/LICENSE) 许可。第三方依赖遵循各自的许可证。

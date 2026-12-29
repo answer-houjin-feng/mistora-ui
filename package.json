@@ -3,6 +3,14 @@
   "version": "0.2.0",
   "description": "Glass themes, pro components and virtual tables for Vue 3 and Ant Design Vue",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/answer-houjin-feng/mistora-ui.git"
+  },
+  "homepage": "https://github.com/answer-houjin-feng/mistora-ui#readme",
+  "bugs": {
+    "url": "https://github.com/answer-houjin-feng/mistora-ui/issues"
+  },
   "type": "module",
   "packageManager": "pnpm@10.30.3",
   "keywords": ["vue", "vue3", "ant-design-vue", "glass", "virtual-table", "admin"],
