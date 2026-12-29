@@ -1,0 +1,35 @@
+export const interactionApi = {
+  GlassNav: [
+    ['v-model:value', 'string | number', '—', '当前选项的唯一值；通过 update:value 更新。'],
+    ['items', 'readonly GlassNavItem[]', '必填', '选项包含 value、label，可设置 disabled。'],
+    ['disabled', 'boolean', 'false', '禁用整组导航。'],
+    ['ariaLabel', 'string', '视图导航', '导航组的无障碍名称。'],
+    ['@change', '(item: GlassNavItem) => void', '—', '用户切换选项时触发。方向键可循环选择，Home / End 跳到首尾。'],
+    ['#item', '{ item, selected }', '选项文案', '自定义选项内容，不应包含交互控件。'],
+  ],
+  Spotlight: [
+    ['v-model:open', 'boolean', 'false', '控制面板开关；通过 update:open 更新。'],
+    ['commands', 'readonly SpotlightCommand[]', '必填', '每条指令需要唯一 id、label；可加 description、group、keywords、shortcut 及 disabled。shortcut 仅展示。'],
+    ['title', 'string', '快捷指令', '弹层标题。'],
+    ['placeholder', 'string', '搜索指令…', '搜索框占位提示；搜索匹配标题、说明、分组和关键词。'],
+    ['@select', '(command: SpotlightCommand) => void', '—', '点击或 Enter 执行选中的指令并请求关闭。Escape 只关闭。'],
+    ['#command', '{ command, active }', '指令文案', '自定义选项内容，不应包含交互控件。'],
+    ['#empty', '—', '未找到相关指令', '自定义无匹配结果时的提示。'],
+  ],
+  SortableGrid: [
+    ['v-model', 'readonly T[]', '必填', '卡片数据；通过 update:modelValue 返回新的排序数组，不修改原数组。'],
+    ['itemKey', '(item: T) => string | number', '必填', '返回跨排序保持不变的唯一键。'],
+    ['itemLabel', '(item: T) => string', '键的字符串', '卡片默认文案和排序控件的无障碍名称。'],
+    ['minItemWidth', 'number', '180', '卡片最小宽度（px）；下限 120，容器更窄时缩为单列。'],
+    ['disabled', 'boolean', 'false', '禁用拖动和排序按钮。'],
+    ['ariaLabel', 'string', '可排序工作台', '卡片列表的无障碍名称。'],
+    ['@change', '(change: SortableGridChange<T>) => void', '—', '重排时返回 item、key、from、to 和 items，位置从 0 开始。'],
+    ['#default', '{ item, index, dragging }', '卡片名称', '自定义卡片内容；拖动手柄也支持方向键、Home 和 End。'],
+  ],
+  NumberFlip: [
+    ['value', 'number', '必填', '要呈现的数值，支持负数和小数。'],
+    ['locale', 'string', 'zh-CN', 'Intl.NumberFormat 区域设置。'],
+    ['format', 'Intl.NumberFormatOptions', '—', '设置币种、百分比、精度和分组等格式。'],
+    ['duration', 'number', '360', '滚动时长（毫秒）；0 关闭动画，也遵循系统减少动效偏好。'],
+  ],
+} as const

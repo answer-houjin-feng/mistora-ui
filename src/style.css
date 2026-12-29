@@ -1,0 +1,233 @@
+@import './controls/style.css';
+@import './business/style.css';
+@import './interaction/style.css';
+@import './performance/style.css';
+
+.mist-root,
+.mist-glass-card,
+.mist-virtual {
+  --mist-default-text: #172648;
+  --mist-default-muted: #536283;
+  --mist-default-border: rgb(85 111 172 / .18);
+}
+
+.mist-root {
+  --mist-accent: #385ce8;
+  --mist-text: var(--mist-default-text);
+  --mist-muted: var(--mist-default-muted);
+  --mist-surface-rgb: 250 252 255;
+  --mist-opacity: .72;
+  --mist-surface: rgb(var(--mist-surface-rgb) / var(--mist-opacity));
+  --mist-solid: #f8faff;
+  --mist-soft: #eef3ff;
+  --mist-border: var(--mist-default-border);
+  --mist-highlight: rgb(255 255 255 / .92);
+  --mist-shadow: 0 1px 2px rgb(30 51 104 / .04), 0 12px 40px rgb(31 54 112 / .08);
+  --mist-radius: 22px;
+  --mist-blur: 20px;
+  color: var(--mist-text);
+  color-scheme: light;
+}
+
+.mist-root[data-theme="dark"] {
+  --mist-text: #edf1ff;
+  --mist-muted: #b4bfdb;
+  --mist-surface-rgb: 25 35 66;
+  --mist-opacity: .78;
+  --mist-solid: #192342;
+  --mist-soft: #202d51;
+  --mist-border: rgb(176 195 252 / .21);
+  --mist-highlight: rgb(204 221 255 / .12);
+  --mist-shadow: 0 1px 3px rgb(0 3 18 / .32), 0 16px 42px rgb(0 4 26 / .24);
+  color-scheme: dark;
+}
+
+.mist-root[data-glass="false"] {
+  --mist-surface: var(--mist-solid);
+  --mist-blur: 0px !important;
+}
+
+.mist-glass-card {
+  min-width: 0;
+  color: var(--mist-text, var(--mist-default-text));
+  border: 1px solid var(--mist-border, var(--mist-default-border));
+  border-radius: var(--mist-radius, 22px);
+  background: var(--mist-surface, #f8faff);
+  box-shadow: inset 0 1px var(--mist-highlight, #fff), var(--mist-shadow, 0 12px 40px rgb(31 54 112 / .08));
+  -webkit-backdrop-filter: blur(var(--mist-blur, 20px)) saturate(145%);
+  backdrop-filter: blur(var(--mist-blur, 20px)) saturate(145%);
+}
+
+.mist-root :is(.ant-btn-default, .ant-input, .ant-input-affix-wrapper, .ant-input-number, .ant-picker):where(:not(:disabled, .ant-btn-dangerous, [class*="-disabled"], [class*="-status-"])),
+.mist-root :where(.ant-select:not(.ant-select-customize-input, .ant-select-disabled, .ant-select-status-error, .ant-select-status-warning)) .ant-select-selector {
+  background-color: var(--mist-surface);
+  border-color: var(--mist-border);
+  box-shadow: inset 0 1px var(--mist-highlight);
+}
+
+.mist-root :is(.ant-input-affix-wrapper .ant-input, .ant-input-search .ant-input-group-addon) {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.mist-root .ant-btn-primary:not(:where(:disabled)) {
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--mist-accent) 22%, transparent), inset 0 1px rgb(255 255 255 / .24);
+}
+
+.mist-root .ant-table {
+  color: var(--mist-text);
+  background: var(--mist-surface);
+}
+
+.mist-root .ant-table-thead > tr > :is(th, td) {
+  color: var(--mist-text);
+  background: var(--mist-soft);
+}
+
+.mist-root :is(.ant-table-thead > tr > th, .ant-table-tbody > tr > td) {
+  border-bottom-color: var(--mist-border);
+}
+
+.mist-virtual {
+  box-sizing: border-box;
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--mist-text, var(--mist-default-text));
+  background: var(--mist-surface, #f8faff);
+  border: 1px solid var(--mist-border, var(--mist-default-border));
+  border-radius: min(var(--mist-radius, 22px), 16px);
+  scrollbar-color: var(--mist-border, var(--mist-default-border)) transparent;
+}
+
+.mist-virtual:focus-visible,
+.mist-virtual-table:has(> .mist-virtual-table-body:focus-visible) {
+  outline: 2px solid var(--mist-accent, #385ce8);
+  outline-offset: 2px;
+}
+
+.mist-virtual-space {
+  position: relative;
+}
+
+.mist-virtual-row {
+  position: absolute;
+  inset: 0 0 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-bottom: 1px solid var(--mist-border, var(--mist-default-border));
+}
+
+.mist-virtual-table {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mist-virtual-table-head-frame,
+.mist-virtual-table-body {
+  scrollbar-gutter: stable;
+}
+
+.mist-virtual-table-head-frame {
+  box-sizing: border-box;
+  flex: none;
+  overflow: hidden;
+  background: var(--mist-soft, #eef3ff);
+  border-bottom: 1px solid var(--mist-border, var(--mist-default-border));
+}
+
+/* 外层预留滚动条宽度；内层无预留，横向滚到底时不会少滚一截。 */
+.mist-virtual-table-head-viewport {
+  height: 100%;
+  overflow: hidden;
+}
+
+.mist-virtual-table-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.mist-virtual-table-body:focus-visible { outline: none; }
+
+.mist-virtual-table-track {
+  box-sizing: border-box;
+  min-width: var(--mist-table-min-width);
+}
+
+.mist-virtual-table-head,
+.mist-virtual-table-row {
+  display: grid;
+  grid-template-columns: var(--mist-table-columns);
+  align-items: center;
+}
+
+.mist-virtual-table-head {
+  height: 100%;
+  font-weight: 650;
+}
+
+.mist-virtual-table-row:hover {
+  background: var(--mist-soft, #eef3ff);
+}
+
+.mist-virtual-table :where([role="cell"], [role="columnheader"]) {
+  box-sizing: border-box;
+  min-width: 0;
+  padding-inline: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mist-virtual-empty {
+  display: grid;
+  min-height: 104px;
+  padding: 16px;
+  place-items: center;
+  color: var(--mist-muted, var(--mist-default-muted));
+}
+
+.mist-pro-table-header,
+.mist-pro-table-toolbar,
+.mist-pro-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mist-pro-table-header {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--mist-border, var(--mist-default-border));
+}
+
+.mist-pro-table-heading { font-weight: 650; }
+.mist-root .mist-pro-table .ant-table { background: transparent; }
+.mist-pro-table .ant-pagination { padding-inline: 16px; }
+.mist-pro-form .ant-input-number { width: 100%; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mist-glass-card,
+  .mist-virtual { background: var(--mist-solid, #f8faff); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .mist-root {
+    --mist-surface: var(--mist-solid);
+    --mist-blur: 0px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mist-root :where(*, *::before, *::after) {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

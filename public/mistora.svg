@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="surface" x1="5" y1="1" x2="45" y2="51" gradientUnits="userSpaceOnUse"><stop stop-color="#f9fcff"/><stop offset="1" stop-color="#d8ddff"/></linearGradient>
+    <linearGradient id="ribbon" x1="7" y1="30" x2="43" y2="14" gradientUnits="userSpaceOnUse"><stop stop-color="#2f65e9"/><stop offset=".44" stop-color="#595df1"/><stop offset=".74" stop-color="#8979ff"/><stop offset="1" stop-color="#98b3ff"/></linearGradient>
+    <linearGradient id="fold" x1="24" y1="22" x2="43" y2="35" gradientUnits="userSpaceOnUse"><stop stop-color="#6358e1"/><stop offset="1" stop-color="#343dba"/></linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="47" height="47" rx="13" fill="url(#surface)" stroke="#fff"/>
+  <path d="M31 17.3c3.4-6.1 8.4-5.7 9.5.4l2.3 14.4c.4 2.7-2.9 4.1-4.6 2l-5.3-6.6-3.4-7.2L31 17.3Z" fill="url(#fold)"/>
+  <path d="M7.2 31.2 10.8 16c1.1-4.7 6.8-5.2 9-.9l4.4 8.3 6.7-8.9c2.9-3.8 7.7-2.5 9.5 2.3-2.8-1.5-5.2 0-7 3l-6.6 12.2c-1.4 2.6-5.2 2.5-6.5-.2l-4.7-9.1-2.2 10c-.8 4.1-7.1 2.6-6.2-1.5Z" fill="url(#ribbon)"/>
+  <path d="M11.8 16.1c1.2-3.6 5.4-4 7.2-.4l5 9.3m1.1-1.2 6.5-8.6c2.4-3.1 5.8-2.2 7.2-.5" stroke="#e1e6ff" stroke-opacity=".65" stroke-linecap="round"/>
+</svg>
