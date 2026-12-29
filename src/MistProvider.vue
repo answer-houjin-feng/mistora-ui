@@ -30,8 +30,10 @@ const antTheme = computed(() => ({
   algorithm: props.mode === 'dark' ? theme.darkAlgorithm : theme.defaultAlgorithm,
   token: {
     colorPrimary: props.accent,
+    colorLink: props.mode === 'dark' ? '#a9c3ff' : '#274eb5',
     colorText: props.mode === 'dark' ? '#edf1ff' : '#172648',
     colorTextSecondary: props.mode === 'dark' ? '#b4bfdb' : '#536283',
+    colorTextDescription: props.mode === 'dark' ? '#b4bfdb' : '#536283',
     borderRadius: 10,
     fontFamily: 'inherit',
   },

@@ -157,6 +157,8 @@
   overflow-wrap: anywhere;
 }
 
+.mist-permission-button button:disabled > span { pointer-events: none; }
+
 .mist-permission-button,
 .mist-copy-text {
   display: inline-flex;

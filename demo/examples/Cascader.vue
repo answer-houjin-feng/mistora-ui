@@ -11,7 +11,7 @@ const site = ref<string[]>([])
 
 <template>
   <div class="example-stack">
-    <Cascader v-model:value="site" :options="sites" placeholder="选择调拨目的仓" />
+    <Cascader aria-label="调拨目的仓" v-model:value="site" :options="sites" placeholder="选择调拨目的仓" />
     <span class="example-note">目的仓：{{ site?.join(' / ') || '未选择' }}</span>
   </div>
 </template>

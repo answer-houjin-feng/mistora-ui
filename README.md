@@ -34,9 +34,9 @@ const dark = ref(false)
 </script>
 
 <template>
-  <MistProvider :mode="dark ? 'dark' : 'light'" accent="#386df5" :blur="22" :opacity="0.68">
+  <MistProvider :mode="dark ? 'dark' : 'light'" accent="#315fd9" :blur="22" :opacity="0.68">
     <GlassCard style="padding: 24px">
-      <a-input v-model:value="name" placeholder="搜索订单" />
+      <a-input v-model:value="name" aria-label="搜索订单" placeholder="搜索订单" />
       <a-button type="primary" @click="dark = !dark">切换主题</a-button>
     </GlassCard>
   </MistProvider>
@@ -45,7 +45,7 @@ const dark = ref(false)
 
 ### 组件
 
-`0.2.0` 提供 50 个组件。名称、分类和简介可以从独立入口读取，不会因此加载组件实现：
+`0.2.1` 提供 50 个组件。名称、分类和简介可以从独立入口读取，不会因此加载组件实现：
 
 ```ts
 import { componentCatalog } from '@mistora/ui/catalog'
@@ -107,11 +107,19 @@ node scripts/verify-package.mjs
 
 包格式为 ESM，包含类型声明和显式 CSS 入口。Vue 与 Ant Design Vue 是 peer dependencies，由宿主应用提供。生产包不包含文档站或管理端。
 
-发布前可在新项目中运行 `npm install /path/to/mistora-ui-0.2.0.tgz` 测试本地包，再在仓库中运行 `npm publish ./mistora-ui-0.2.0.tgz --dry-run` 检查发布清单。仓库 CI 仅验证，不会自动公开发布。
+发布前可在新项目中运行 `npm install /path/to/mistora-ui-0.2.1.tgz` 测试本地包，再在仓库中运行 `npm publish ./mistora-ui-0.2.1.tgz --dry-run` 检查发布清单。仓库 CI 仅验证，不会自动公开发布。
 
 ## 参与开发
 
 组件和类型的公共入口是 `src/index.ts`，清单是 `src/catalog.ts`。新增组件时请同时补目录项、`demo/examples/` 可运行示例、`demo/api/` 接口说明和 `tests/` 契约测试。不要把宿主的路由、权限或接口地址引入组件库。调整主题后请核对浅色、深色及关闭玻璃三种状态。
+
+## 依赖兼容与许可
+
+本仓库用 pnpm 对 Ant Design Vue 4.2.6 应用[无障碍补丁](https://github.com/answer-houjin-feng/mistora-ui/blob/main/patches/ant-design-vue@4.2.6.patch)，修正下拉框的展开状态、弹层引用和分页选择器的名称。补丁遵循 [Ant Design Vue 的 MIT 许可](https://github.com/answer-houjin-feng/mistora-ui/blob/main/patches/ant-design-vue.LICENSE)。升级 Ant Design Vue 时请复测下拉框，再决定是否移除补丁。
+
+Ant Design Vue 由宿主项目提供，安装组件库不会自动修改它。使用同一版本的 pnpm 项目可将发行包中 `patches/` 下的文件复制到项目根目录的 `patches/`，在根 `package.json` 的 `pnpm.patchedDependencies` 中将 `ant-design-vue@4.2.6` 指向 `patches/ant-design-vue@4.2.6.patch`，再运行 `pnpm install`。
+
+部署文档站时请保留构建目录下的 `third-party-licenses.md`，其中包含 [Ant Design Icons](https://github.com/ant-design/ant-design-icons/blob/master/LICENSE) 的 MIT 声明。
 
 ## License
 

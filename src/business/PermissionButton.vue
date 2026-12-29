@@ -38,7 +38,7 @@ function onClick(event: MouseEvent) {
       :aria-describedby="!allowed && deniedText ? [$attrs['aria-describedby'], hintId].filter(Boolean).join(' ') : $attrs['aria-describedby']"
       @click="onClick"
     >
-      <span :inert="blocked"><slot /></span>
+      <span><slot /></span>
     </Button>
     <small v-if="!allowed && deniedText" :id="hintId">{{ deniedText }}</small>
   </span>

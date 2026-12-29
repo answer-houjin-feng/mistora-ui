@@ -46,6 +46,16 @@ describe('Ant 主题适配', () => {
     wrapper.unmount()
   })
 
+  it.each(['Select', 'Cascader'] as const)('%s 把名称和收起状态交给输入框，避免引用未挂载的弹层', name => {
+    const wrapper = mount(library[name], { attrs: { 'aria-label': '目的地' } })
+    const input = wrapper.get('input[role="combobox"]')
+    expect(input.attributes('aria-label')).toBe('目的地')
+    expect(input.attributes('aria-expanded')).toBe('false')
+    expect(input.attributes('aria-controls')).toBeUndefined()
+    expect(input.attributes('aria-activedescendant')).toBeUndefined()
+    wrapper.unmount()
+  })
+
   it('模板里的布尔属性和显式 false 都按原组件处理', () => {
     const Example = defineComponent({
       components: { Button },

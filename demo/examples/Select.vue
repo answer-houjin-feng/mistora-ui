@@ -8,7 +8,7 @@ const department = ref<string>()
 
 <template>
   <div class="example-stack">
-    <Select v-model:value="department" :options="departments" placeholder="选择部门" allow-clear />
+    <Select aria-label="部门" v-model:value="department" :options="departments" placeholder="选择部门" allow-clear />
     <span class="example-note">统计范围：{{ department ?? '全部部门' }}</span>
   </div>
 </template>

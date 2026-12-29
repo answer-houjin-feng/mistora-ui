@@ -9,7 +9,7 @@ const formatProgress = () => `${audited.value}/${total}`
 
 <template>
   <div class="example-stack">
-    <Progress :percent="audited / total * 100" :format="formatProgress" :status="audited === total ? 'success' : 'active'" />
+    <Progress aria-label="盘点完成进度" :percent="audited / total * 100" :format="formatProgress" :status="audited === total ? 'success' : 'active'" />
     <div class="example-row">
       <Button :disabled="audited === total" @click="audited += 1">登记一批盘点完成</Button>
     </div>

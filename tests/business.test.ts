@@ -102,6 +102,8 @@ describe('业务组件', () => {
     })
     try {
       expect(wrapper.get('button').attributes('disabled')).toBeDefined()
+      expect(wrapper.get('button').text()).toBe('发布')
+      expect(wrapper.find('button [inert]').exists()).toBe(false)
       expect(wrapper.get('small').text()).toBe('没有发布权限')
       wrapper.get('button').element.dispatchEvent(new MouseEvent('click', { bubbles: true }))
       wrapper.get('button').element.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true }))

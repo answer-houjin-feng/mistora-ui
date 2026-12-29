@@ -53,6 +53,16 @@
 .mist-control.ant-pagination .ant-pagination-item-active {
   background: var(--mist-control-shade);
 }
+.mist-control.ant-statistic .ant-statistic-title,
+.mist-control.ant-slider .ant-slider-mark-text,
+.mist-control.ant-pagination .ant-select-open .ant-select-selection-item {
+  color: var(--mist-muted, #536283);
+}
+.mist-badge .ant-badge-count:not([class*="ant-badge-color-"], [class*="ant-badge-status-"]) {
+  color: #fff;
+  background-color: #bc2538;
+}
+.mist-root[data-theme="light"] .mist-tag.ant-tag-green { color: #276e16; }
 .mist-control.ant-empty .ant-empty-description { color: var(--mist-muted, currentColor); }
 .mist-control.ant-spin .ant-spin-text { text-shadow: none; }
 .mist-control.ant-skeleton .ant-skeleton-paragraph li { border-radius: 7px; }

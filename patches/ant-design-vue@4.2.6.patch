@@ -1,0 +1,146 @@
+diff --git a/es/vc-select/BaseSelect.js b/es/vc-select/BaseSelect.js
+--- a/es/vc-select/BaseSelect.js
++++ b/es/vc-select/BaseSelect.js
+@@ -457,4 +457,5 @@
+     };
+     provide('VCSelectContainerEvent', {
++      inputAttrs: attrs,
+       focus: onContainerFocus,
+       blur: onContainerBlur
+diff --git a/es/vc-select/Selector/Input.js b/es/vc-select/Selector/Input.js
+--- a/es/vc-select/Selector/Input.js
++++ b/es/vc-select/Selector/Input.js
+@@ -117,10 +117,11 @@
+         class: classNames(`${prefixCls}-selection-search-input`, (_a = inputNode === null || inputNode === void 0 ? void 0 : inputNode.props) === null || _a === void 0 ? void 0 : _a.class),
+         role: 'combobox',
+-        'aria-expanded': open,
++        'aria-label': VCSelectContainerEvent?.inputAttrs?.['aria-label'],
++        'aria-labelledby': VCSelectContainerEvent?.inputAttrs?.['aria-labelledby'],
++        'aria-expanded': !!open,
+         'aria-haspopup': 'listbox',
+-        'aria-owns': `${id}_list`,
+         'aria-autocomplete': 'list',
+-        'aria-controls': `${id}_list`,
+-        'aria-activedescendant': activeDescendantId
++        'aria-controls': open ? `${id}_list` : undefined,
++        'aria-activedescendant': open ? activeDescendantId : undefined
+       }), attrs), {
+         value: editable ? value : '',
+diff --git a/es/vc-pagination/Options.js b/es/vc-pagination/Options.js
+--- a/es/vc-pagination/Options.js
++++ b/es/vc-pagination/Options.js
+@@ -116,4 +116,5 @@
+           "prefixCls": selectPrefixCls,
+           "showSearch": false,
++          "aria-label": locale.items_per_page,
+           "class": `${prefixCls}-size-changer`,
+           "optionLabelProp": "children",
+diff --git a/es/vc-cascader/OptionList/index.js b/es/vc-cascader/OptionList/index.js
+--- a/es/vc-cascader/OptionList/index.js
++++ b/es/vc-cascader/OptionList/index.js
+@@ -196,4 +196,5 @@
+       });
+       return _createVNode("div", {
++        "id": `${baseProps.id}_list`,
+         "class": [`${mergedPrefixCls.value}-menus`, {
+           [`${mergedPrefixCls.value}-menu-empty`]: isEmpty,
+diff --git a/lib/vc-select/BaseSelect.js b/lib/vc-select/BaseSelect.js
+--- a/lib/vc-select/BaseSelect.js
++++ b/lib/vc-select/BaseSelect.js
+@@ -465,4 +465,5 @@
+     };
+     (0, _vue.provide)('VCSelectContainerEvent', {
++      inputAttrs: attrs,
+       focus: onContainerFocus,
+       blur: onContainerBlur
+diff --git a/lib/vc-select/Selector/Input.js b/lib/vc-select/Selector/Input.js
+--- a/lib/vc-select/Selector/Input.js
++++ b/lib/vc-select/Selector/Input.js
+@@ -123,10 +123,11 @@
+         class: (0, _classNames.default)(`${prefixCls}-selection-search-input`, (_a = inputNode === null || inputNode === void 0 ? void 0 : inputNode.props) === null || _a === void 0 ? void 0 : _a.class),
+         role: 'combobox',
+-        'aria-expanded': open,
++        'aria-label': VCSelectContainerEvent?.inputAttrs?.['aria-label'],
++        'aria-labelledby': VCSelectContainerEvent?.inputAttrs?.['aria-labelledby'],
++        'aria-expanded': !!open,
+         'aria-haspopup': 'listbox',
+-        'aria-owns': `${id}_list`,
+         'aria-autocomplete': 'list',
+-        'aria-controls': `${id}_list`,
+-        'aria-activedescendant': activeDescendantId
++        'aria-controls': open ? `${id}_list` : undefined,
++        'aria-activedescendant': open ? activeDescendantId : undefined
+       }), attrs), {
+         value: editable ? value : '',
+diff --git a/lib/vc-pagination/Options.js b/lib/vc-pagination/Options.js
+--- a/lib/vc-pagination/Options.js
++++ b/lib/vc-pagination/Options.js
+@@ -122,4 +122,5 @@
+           "prefixCls": selectPrefixCls,
+           "showSearch": false,
++          "aria-label": locale.items_per_page,
+           "class": `${prefixCls}-size-changer`,
+           "optionLabelProp": "children",
+diff --git a/lib/vc-cascader/OptionList/index.js b/lib/vc-cascader/OptionList/index.js
+--- a/lib/vc-cascader/OptionList/index.js
++++ b/lib/vc-cascader/OptionList/index.js
+@@ -204,4 +204,5 @@
+       });
+       return (0, _vue.createVNode)("div", {
++        "id": `${baseProps.id}_list`,
+         "class": [`${mergedPrefixCls.value}-menus`, {
+           [`${mergedPrefixCls.value}-menu-empty`]: isEmpty,
+diff --git a/es/vc-select/OptionList.js b/es/vc-select/OptionList.js
+--- a/es/vc-select/OptionList.js
++++ b/es/vc-select/OptionList.js
+@@ -156,5 +156,5 @@
+         "role": group ? 'presentation' : 'option',
+         "id": `${baseProps.id}_list_${index}`,
+-        "aria-selected": isSelected(value)
++        "aria-selected": group ? undefined : isSelected(value)
+       }), [value]) : null;
+     }
+@@ -329,5 +329,5 @@
+           }
+           return _createVNode("div", _objectSpread(_objectSpread({}, passedProps), {}, {
+-            "aria-selected": selected,
++            "data-selected": selected,
+             "class": optionClassName,
+             "title": optionTitle,
+diff --git a/es/vc-select/Select.js b/es/vc-select/Select.js
+--- a/es/vc-select/Select.js
++++ b/es/vc-select/Select.js
+@@ -480,5 +480,5 @@
+         "emptyOptions": !displayOptions.value.length,
+         "activeValue": activeValue.value,
+-        "activeDescendantId": `${mergedId}_list_${accessibilityIndex.value}`
++        "activeDescendantId": displayOptions.value[accessibilityIndex.value] ? `${mergedId}_list_${accessibilityIndex.value}` : undefined
+       }), slots);
+     };
+diff --git a/lib/vc-select/OptionList.js b/lib/vc-select/OptionList.js
+--- a/lib/vc-select/OptionList.js
++++ b/lib/vc-select/OptionList.js
+@@ -162,5 +162,5 @@
+         "role": group ? 'presentation' : 'option',
+         "id": `${baseProps.id}_list_${index}`,
+-        "aria-selected": isSelected(value)
++        "aria-selected": group ? undefined : isSelected(value)
+       }), [value]) : null;
+     }
+@@ -335,5 +335,5 @@
+           }
+           return (0, _vue.createVNode)("div", (0, _objectSpread2.default)((0, _objectSpread2.default)({}, passedProps), {}, {
+-            "aria-selected": selected,
++            "data-selected": selected,
+             "class": optionClassName,
+             "title": optionTitle,
+diff --git a/lib/vc-select/Select.js b/lib/vc-select/Select.js
+--- a/lib/vc-select/Select.js
++++ b/lib/vc-select/Select.js
+@@ -490,5 +490,5 @@
+         "emptyOptions": !displayOptions.value.length,
+         "activeValue": activeValue.value,
+-        "activeDescendantId": `${mergedId}_list_${accessibilityIndex.value}`
++        "activeDescendantId": displayOptions.value[accessibilityIndex.value] ? `${mergedId}_list_${accessibilityIndex.value}` : undefined
+       }), slots);
+     };
