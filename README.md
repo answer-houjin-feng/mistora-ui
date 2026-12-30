@@ -24,16 +24,16 @@ Mistora Admin 是独立维护的管理端项目，通过 npm 使用 `@mistora/ui
 
 ### 1. 安装
 
-当前版本为 `@mistora/ui@0.2.3`，需要 Vue `^3.5.0` 和 Ant Design Vue `^4.2.6`。项目里已经装好这两个依赖时，只安装组件库。
+当前版本为 `@mistora/ui@0.2.4`，需要 Vue `^3.5.0` 和 Ant Design Vue `^4.2.6`。项目里已经装好这两个依赖时，只安装组件库。
 
 ```sh
-npm install @mistora/ui@0.2.3
+npm install @mistora/ui@0.2.4
 ```
 
 新项目可以一起安装。
 
 ```sh
-npm install @mistora/ui@0.2.3 vue@^3.5.0 ant-design-vue@^4.2.6
+npm install @mistora/ui@0.2.4 vue@^3.5.0 ant-design-vue@^4.2.6
 ```
 
 ### 2. 引入样式
@@ -172,7 +172,7 @@ corepack pnpm dev
 
 ## 组件
 
-`0.2.3` 提供 50 个组件。
+`0.2.4` 提供 50 个组件。
 
 | 分类 | 组件 |
 | --- | --- |
@@ -258,7 +258,7 @@ node scripts/verify-package.mjs
 
 包格式为 ESM，包含类型声明和显式 CSS 入口。Vue 与 Ant Design Vue 是 peer dependencies，由宿主应用提供。生产包不包含文档站或管理端。
 
-发布前可在新项目中运行 `npm install /path/to/mistora-ui-0.2.3.tgz` 测试本地包，再在仓库中运行 `npm publish ./mistora-ui-0.2.3.tgz --dry-run` 检查发布清单。仓库 CI 仅做验证，不会自动公开发布。
+发布前可在新项目中运行 `npm install /path/to/mistora-ui-0.2.4.tgz` 测试本地包，再在仓库中运行 `npm publish ./mistora-ui-0.2.4.tgz --dry-run` 检查发布清单。仓库 CI 仅做验证，不会自动公开发布。
 
 ## 依赖兼容与补丁
 

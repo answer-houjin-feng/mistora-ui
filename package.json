@@ -1,6 +1,6 @@
 {
   "name": "@mistora/ui",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Glass themes, pro components and virtual tables for Vue 3 and Ant Design Vue",
   "license": "MIT",
   "repository": {

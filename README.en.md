@@ -24,16 +24,16 @@ Mistora Admin is a separate admin project that installs `@mistora/ui` from npm a
 
 ### 1. Install
 
-The current release is `@mistora/ui@0.2.3`. It requires Vue `^3.5.0` and Ant Design Vue `^4.2.6`. If your project already has both, install just the library.
+The current release is `@mistora/ui@0.2.4`. It requires Vue `^3.5.0` and Ant Design Vue `^4.2.6`. If your project already has both, install just the library.
 
 ```sh
-npm install @mistora/ui@0.2.3
+npm install @mistora/ui@0.2.4
 ```
 
 In a new project, you can install everything at once.
 
 ```sh
-npm install @mistora/ui@0.2.3 vue@^3.5.0 ant-design-vue@^4.2.6
+npm install @mistora/ui@0.2.4 vue@^3.5.0 ant-design-vue@^4.2.6
 ```
 
 ### 2. Import the styles
@@ -172,7 +172,7 @@ Existing component deep links still work. Each one is `#` followed by the compon
 
 ## Components
 
-Version `0.2.3` includes 50 components.
+Version `0.2.4` includes 50 components.
 
 | Category | Components |
 | --- | --- |
@@ -258,7 +258,7 @@ node scripts/verify-package.mjs
 
 The package is ESM-only and includes type declarations and an explicit CSS entry. Vue and Ant Design Vue are peer dependencies supplied by the host app. The production package contains neither the docs site nor the admin app.
 
-Before publishing, try the local tarball in a fresh project with `npm install /path/to/mistora-ui-0.2.3.tgz`. Then run `npm publish ./mistora-ui-0.2.3.tgz --dry-run` in this repository to review what will be published. CI only runs checks and never publishes automatically.
+Before publishing, try the local tarball in a fresh project with `npm install /path/to/mistora-ui-0.2.4.tgz`. Then run `npm publish ./mistora-ui-0.2.4.tgz --dry-run` in this repository to review what will be published. CI only runs checks and never publishes automatically.
 
 ## Compatibility and the accessibility patch
 
