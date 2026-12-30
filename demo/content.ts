@@ -18,7 +18,7 @@ import { performanceApi } from './api/performance'
 
 export const installCommand = `npm install ${name} vue@${peerDependencies.vue} ant-design-vue@${peerDependencies['ant-design-vue']}`
 export type Page = ComponentKey
-export type View = 'home' | 'start' | Page
+export type View = 'components' | 'start' | Page
 export const pageKeys = componentCatalog.map(entry => entry.key)
 
 const icons: Record<ComponentName, LucideIcon> = {

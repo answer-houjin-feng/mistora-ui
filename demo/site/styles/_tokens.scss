@@ -1,0 +1,15 @@
+@use '../../../src/mixins' as mixins;
+
+@forward '../../../src/mixins';
+
+$tablet: 1020px;
+$mobile: 760px;
+$narrow: 400px;
+$ease: cubic-bezier(.2, .7, .2, 1);
+
+@mixin glass-chrome {
+  background: var(--site-chrome);
+  border: 1px solid var(--site-line);
+  box-shadow: inset 0 1px var(--site-shine);
+  @include mixins.backdrop(blur(14px) saturate(140%));
+}

@@ -11,8 +11,6 @@ body {
 .docs-root {
   --docs-canvas: #eaf0fd;
   --docs-sidebar: rgb(248 251 255 / .68);
-  --docs-hero: linear-gradient(112deg, rgb(255 255 255 / .9) 12%, rgb(237 246 255 / .72) 60%, rgb(220 222 254 / .72) 100%);
-  --docs-chip: #edf2ff;
   --docs-code: #172441;
   --docs-chrome: rgb(255 255 255 / .55);
   --docs-brand: #233c8d;
@@ -30,8 +28,6 @@ body {
   &[data-theme="dark"] {
     --docs-canvas: #101935;
     --docs-sidebar: rgb(21 29 55 / .8);
-    --docs-hero: linear-gradient(110deg, rgb(25 35 65 / .98) 10%, rgb(35 51 96 / .9) 62%, rgb(49 47 112 / .81) 100%);
-    --docs-chip: #25345c;
     --docs-code: #101a31;
     --docs-chrome: rgb(31 43 76 / .83);
     --docs-brand: #c8d6ff;

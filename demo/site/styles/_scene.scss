@@ -1,0 +1,217 @@
+@use 'sass:list';
+@use './tokens' as *;
+
+@mixin stops($selector, $colors...) {
+  #{$selector} {
+    @for $i from 1 through list.length($colors) {
+      .s#{$i - 1} {
+        stop-color: list.nth($colors, $i);
+      }
+    }
+  }
+}
+
+.scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene-sky,
+.scene-stars,
+.scene-glow,
+.scene-veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-sky {
+  background: linear-gradient(180deg, #cfdfff 0%, #e2ecff 30%, #f1f5ff 58%, #f8faff 100%);
+}
+
+.scene-stars {
+  fill: #dfe8ff;
+  mask-image: linear-gradient(180deg, #000 40%, transparent 70%);
+}
+
+.scene-glow {
+  background:
+    radial-gradient(ellipse 34% 40% at 90% 34%, rgb(255 200 160 / .8), rgb(255 222 204 / .35) 50%, transparent 75%),
+    radial-gradient(ellipse 55% 50% at 75% 40%, rgb(232 218 255 / .55), transparent 72%),
+    radial-gradient(ellipse 45% 40% at 12% 10%, rgb(255 255 255 / .6), transparent 70%);
+}
+
+.scene-ridges {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: min(100%, 820px);
+  overflow: visible;
+}
+
+@include stops('.stop-halo', rgb(255 226 198 / .95), rgb(255 210 184 / .45), rgb(255 220 200 / 0));
+@include stops('.stop-far', rgb(132 166 242 / .7), rgb(176 192 246 / .52), rgb(236 240 255 / .15));
+@include stops('.stop-mid', rgb(108 136 236 / .7), rgb(158 164 242 / .55), rgb(230 234 255 / .2));
+@include stops('.stop-near', rgb(98 114 224 / .7), rgb(144 150 236 / .55), rgb(226 230 252 / .3));
+@include stops('.stop-front', rgb(132 156 232 / .55), rgb(178 192 242 / .45), rgb(240 244 255 / .5));
+@include stops('.stop-hue', rgb(110 180 255 / .3), rgb(140 130 245 / .25), rgb(255 176 150 / .45), rgb(255 190 170 / .35));
+@include stops('.stop-rim', rgb(255 255 255 / .5), rgb(255 240 228 / .95), rgb(255 222 190 / 1), rgb(255 236 224 / .8));
+@include stops('.stop-shade', rgb(64 76 196 / .24), rgb(80 90 200 / 0));
+@include stops('.stop-lit', rgb(255 240 228 / .55), rgb(255 255 255 / 0));
+@include stops('.stop-mist', rgb(244 247 255 / 0), rgb(244 247 255 / .6), rgb(246 249 255 / .45));
+@include stops('.stop-wisp', rgb(255 255 255 / .8), rgb(255 255 255 / 0));
+
+.scene-rim,
+.scene-rim-glow {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.scene-rim {
+  stroke-width: 1.25;
+}
+
+.scene-rim-glow {
+  stroke-width: 6;
+  opacity: .18;
+}
+
+.layer-front .scene-rim {
+  opacity: .7;
+}
+
+.scene-wisp {
+  animation: wisp-drift 26s ease-in-out infinite alternate;
+}
+
+.scene-wisp--slow {
+  animation-duration: 38s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes wisp-drift {
+  from { transform: translateX(-60px); }
+  to { transform: translateX(80px); }
+}
+
+.scene-veil {
+  background:
+    linear-gradient(180deg, transparent 84%, var(--site-bg) 100%),
+    radial-gradient(ellipse 40% 44% at 24% 54%, rgb(240 245 255 / .8) 30%, rgb(240 245 255 / .45) 55%, transparent 80%);
+}
+
+[data-theme="dark"] .scene {
+  .scene-sky {
+    background: linear-gradient(180deg, #070c1f 0%, #0e1836 35%, #1a2350 65%, #0b1226 100%);
+  }
+
+  .scene-glow {
+    background:
+      radial-gradient(ellipse 32% 36% at 86% 40%, rgb(255 160 120 / .24), rgb(200 120 170 / .1) 50%, transparent 75%),
+      radial-gradient(ellipse 50% 50% at 75% 38%, rgb(100 90 220 / .28), transparent 70%),
+      radial-gradient(ellipse 40% 40% at 15% 20%, rgb(50 90 200 / .18), transparent 70%);
+  }
+
+  .scene-orb {
+    fill: #f8e6cf;
+    filter: drop-shadow(0 0 12px rgb(255 210 170 / .6));
+  }
+
+  @include stops('.stop-halo', rgb(255 196 160 / .32), rgb(220 140 170 / .14), rgb(160 110 200 / 0));
+  @include stops('.stop-far', rgb(86 108 200 / .55), rgb(62 74 156 / .45), rgb(30 40 90 / .2));
+  @include stops('.stop-mid', rgb(64 82 176 / .68), rgb(46 58 132 / .6), rgb(24 32 72 / .4));
+  @include stops('.stop-near', rgb(46 60 142 / .8), rgb(34 44 104 / .75), rgb(18 26 60 / .6));
+  @include stops('.stop-front', rgb(30 42 100 / .9), rgb(20 28 66 / .9), rgb(11 18 38 / 1));
+  @include stops('.stop-hue', rgb(60 120 255 / .16), rgb(130 100 255 / .18), rgb(255 160 120 / .2), rgb(140 100 230 / .16));
+  @include stops('.stop-rim', rgb(140 170 255 / .3), rgb(200 190 255 / .6), rgb(255 196 160 / .85), rgb(200 180 255 / .45));
+  @include stops('.stop-shade', rgb(5 8 30 / .32), rgb(5 8 30 / 0));
+  @include stops('.stop-lit', rgb(200 196 255 / .14), rgb(190 190 255 / 0));
+  @include stops('.stop-mist', rgb(70 90 170 / 0), rgb(70 90 170 / .2), rgb(20 28 64 / .3));
+  @include stops('.stop-wisp', rgb(140 160 255 / .16), rgb(140 160 255 / 0));
+
+  .scene-veil {
+    background:
+      linear-gradient(180deg, transparent 80%, var(--site-bg) 100%),
+      radial-gradient(ellipse 36% 40% at 24% 52%, rgb(10 16 40 / .5), transparent 75%);
+  }
+}
+
+// 单栏时把群山锚定在演示卡片上方，露出完整的 M 形主峰。
+@media (max-width: $tablet) {
+  .landing {
+    background: linear-gradient(180deg, #cfdfff 0, #e4edff 320px, #f1f5ff 640px, var(--site-bg));
+  }
+
+  [data-theme="dark"] .landing {
+    background: linear-gradient(180deg, #070c1f 0, #0e1836 320px, #1a2350 640px, var(--site-bg));
+  }
+
+  .landing .scene {
+    grid-area: 2 / 1;
+    inset: -236px calc(50% - 50vw) -100px;
+    overflow: visible;
+  }
+
+  .landing .scene-sky,
+  .landing .scene-halo,
+  .landing .scene-orb {
+    display: none;
+  }
+
+  .landing .scene-stars {
+    top: -500px;
+    height: 900px;
+  }
+
+  .landing .scene-ridges {
+    left: 50%;
+    top: 0;
+    bottom: auto;
+    width: max(100%, 1100px);
+    height: 520px;
+    transform: translateX(-64%);
+    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  }
+
+  .landing .scene::after {
+    content: '';
+    position: absolute;
+    inset: 340px 0 0;
+    background: linear-gradient(180deg, transparent, rgb(214 222 250 / .7) 180px, var(--site-bg));
+  }
+
+  .landing .scene-glow {
+    background: radial-gradient(ellipse 70% 30% at 88% 26%, rgb(255 204 168 / .65), transparent 75%);
+  }
+
+  .landing .scene-veil {
+    background: linear-gradient(0deg, var(--site-bg) 0, transparent 120px);
+  }
+
+  [data-theme="dark"] .landing .scene {
+    &::after {
+      background: linear-gradient(180deg, transparent, #141c44 180px, var(--site-bg));
+    }
+
+    .scene-glow {
+      background: radial-gradient(ellipse 70% 30% at 88% 26%, rgb(255 160 120 / .22), transparent 75%);
+    }
+
+    .scene-veil {
+      background: linear-gradient(0deg, var(--site-bg) 0, transparent 120px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-wisp {
+    animation: none;
+  }
+}

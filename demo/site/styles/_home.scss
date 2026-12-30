@@ -1,0 +1,577 @@
+@use './tokens' as *;
+
+.landing {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: min(100vh, 960px);
+  padding: calc(var(--site-header) + 28px) 0 96px;
+}
+
+.landing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+  align-items: center;
+  gap: clamp(40px, 6vw, 88px);
+}
+
+// 动画结束后不保留填充状态，否则祖先层会隔断卡片的 backdrop-filter。
+.landing-copy {
+  position: relative;
+  animation: rise .7s $ease backwards;
+
+  // 文案背后的局部淡雾，避免山脊穿过文字。
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 10% -16% -20% -30%;
+    background: radial-gradient(closest-side, rgb(241 246 255 / .82) 45%, rgb(241 246 255 / .5) 72%, transparent);
+    pointer-events: none;
+  }
+
+  [data-theme="dark"] &::before {
+    background: radial-gradient(closest-side, rgb(10 16 40 / .7) 40%, rgb(10 16 40 / .4) 70%, transparent);
+  }
+}
+
+.landing-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 12px 3px 4px;
+  border-radius: 999px;
+  color: var(--site-muted);
+  font-size: 13px;
+  @include glass-chrome;
+  transition: background-color .18s;
+
+  .mono {
+    padding: 1px 9px;
+    border-radius: 999px;
+    background: rgb(36 80 240 / .1);
+    color: var(--site-link);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  &:hover {
+    background: var(--site-chrome-hover);
+  }
+
+  [data-theme="dark"] & .mono {
+    background: rgb(120 150 255 / .18);
+  }
+}
+
+.landing h1 {
+  margin-top: 22px;
+  color: var(--site-ink);
+  font: 700 clamp(56px, 6.6vw, 92px)/1 var(--site-display);
+  letter-spacing: -.027em;
+  white-space: nowrap;
+
+  span {
+    color: var(--site-cobalt);
+  }
+}
+
+.landing-lead {
+  margin-top: 22px;
+  color: var(--site-ink);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: .01em;
+  text-wrap: balance;
+}
+
+.landing-desc {
+  max-width: 28em;
+  margin-top: 14px;
+  color: var(--site-muted);
+  font-size: 16.5px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 13px;
+  font-size: 15.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color .2s, box-shadow .2s, transform .2s $ease;
+
+  svg {
+    transition: transform .2s $ease;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.cta--primary {
+  background: linear-gradient(180deg, rgb(255 255 255 / .14), transparent), var(--site-cta);
+  color: #fff;
+  box-shadow: inset 0 1px rgb(255 255 255 / .28), 0 1px 2px rgb(20 40 140 / .3), 0 10px 24px -8px rgb(36 80 240 / .6);
+
+  &:hover {
+    background-color: var(--site-cta-hover);
+
+    svg {
+      transform: translateX(3px);
+    }
+  }
+}
+
+.cta--ghost {
+  color: var(--site-ink);
+  @include glass-chrome;
+  border-color: var(--site-line-strong);
+
+  &:hover {
+    background: var(--site-chrome-hover);
+  }
+}
+
+.install {
+  position: relative;
+  margin-top: 26px;
+}
+
+.install-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  height: 42px;
+  padding: 0 5px 0 14px;
+  border-radius: 11px;
+  @include glass-chrome;
+  font: 13.5px/1 var(--site-mono);
+
+  code {
+    min-width: 0;
+    color: var(--site-ink);
+    font: inherit;
+    white-space: nowrap;
+    user-select: all;
+  }
+}
+
+.install-prompt {
+  color: var(--site-faint);
+  user-select: none;
+}
+
+.install-copy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  margin-left: 6px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--site-soft);
+  color: var(--site-text);
+  font: 550 13px/1 var(--site-font);
+  transition: background-color .18s, color .18s;
+
+  &:hover {
+    background: rgb(36 80 240 / .12);
+    color: var(--site-link);
+  }
+}
+
+.install-status {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  font-size: 13px;
+
+  &.is-error {
+    color: var(--site-danger);
+  }
+}
+
+.landing-stage {
+  min-width: 0;
+  animation: rise .8s .12s $ease backwards;
+}
+
+.landing-stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-left: 6px;
+  color: var(--site-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stage-retry {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--site-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.landing-float {
+  position: relative;
+  border-radius: 22px;
+  box-shadow: 0 2px 6px rgb(30 50 120 / .06), 0 30px 70px -20px rgb(40 60 160 / .35), 0 60px 120px -40px rgb(90 80 200 / .3);
+
+  // 卡片上沿的一道晨光。
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 18%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #fff 40%, #ffe2c8 75%, transparent);
+    pointer-events: none;
+  }
+
+  .demo-glass {
+    border-color: rgb(255 255 255 / .75);
+    outline: 1px solid rgb(60 85 170 / .12);
+  }
+
+  [data-theme="dark"] & {
+    box-shadow: 0 30px 80px -20px rgb(0 0 10 / .7), 0 0 90px -30px rgb(110 120 255 / .45);
+
+    &::after {
+      background: linear-gradient(90deg, transparent, rgb(190 205 255 / .6) 40%, rgb(255 200 170 / .7) 75%, transparent);
+    }
+
+    .demo-glass {
+      border-color: rgb(180 200 255 / .22);
+      outline-color: transparent;
+    }
+  }
+
+  &[data-float="ant"] {
+    border-radius: 8px;
+    box-shadow: 0 24px 60px -24px rgb(30 50 120 / .35);
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.scenarios {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 100px);
+  padding-block: 72px 120px;
+}
+
+.scenarios-intro {
+  align-self: start;
+  position: sticky;
+  top: 40px;
+
+  h2 {
+    color: var(--site-ink);
+    font: 650 32px/1.3 var(--site-display);
+    letter-spacing: -.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 14px 0 22px;
+    color: var(--site-muted);
+  }
+}
+
+.scenario-list {
+  border-top: 1px solid var(--site-line);
+}
+
+.scenario-glyph {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--site-link);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scenario {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--site-line);
+
+  h3 {
+    color: var(--site-ink);
+    font-size: 19px;
+    font-weight: 620;
+    line-height: 1.4;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 6px;
+      transition: color .18s;
+
+      &:hover {
+        color: var(--site-link);
+
+        svg {
+          color: inherit;
+          transform: translate(2px, -2px);
+        }
+      }
+    }
+
+    svg {
+      flex: none;
+      color: var(--site-faint);
+      transition: transform .2s $ease;
+    }
+  }
+
+  p {
+    margin-top: 8px;
+    color: var(--site-muted);
+    font-size: 14.5px;
+    text-wrap: pretty;
+  }
+}
+
+.scenario-links {
+  display: grid;
+  margin-left: 24px;
+  align-content: start;
+
+  a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-inline: -10px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: background-color .18s, color .18s;
+
+    &:hover {
+      background: var(--site-soft);
+      color: var(--site-link);
+    }
+  }
+
+  span {
+    font: 550 14px/1.5 var(--site-mono);
+  }
+
+  small {
+    color: var(--site-faint);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1160px) and (min-width: #{$tablet + 1px}) {
+  .landing-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    gap: 36px;
+  }
+
+  .landing h1 {
+    font-size: 64px;
+  }
+
+  .landing-desc {
+    max-width: 25em;
+  }
+}
+
+@media (max-width: $tablet) {
+  .landing {
+    min-height: 0;
+    padding: calc(var(--site-header) + 36px) 0 100px;
+    overflow: hidden;
+  }
+
+  .landing-grid {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 170px;
+    max-width: calc(560px + var(--site-gutter) * 2);
+  }
+
+  .landing h1 {
+    font-size: clamp(50px, 13vw, 76px);
+  }
+
+  .landing-copy::before {
+    display: none;
+  }
+
+  .landing-stage-bar > span {
+    color: var(--site-ink);
+    text-shadow: 0 0 8px var(--site-bg), 0 0 3px var(--site-bg);
+  }
+
+  .scenarios {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 32px 80px;
+  }
+
+  .scenarios-intro {
+    position: static;
+
+    p {
+      max-width: 36em;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .landing {
+    padding-top: calc(var(--site-header) + 24px);
+    padding-bottom: 100px;
+  }
+
+  .landing h1 {
+    margin-top: 18px;
+  }
+
+  .landing-lead {
+    margin-top: 16px;
+    font-size: 21px;
+  }
+
+  .landing-desc {
+    font-size: 15.5px;
+  }
+
+  .landing-actions {
+    margin-top: 26px;
+  }
+
+  .cta {
+    flex: 1 1 auto;
+    padding: 0 18px;
+  }
+
+  .install {
+    margin-top: 18px;
+  }
+
+  .install-line {
+    display: flex;
+    gap: 8px;
+    padding-left: 12px;
+    font-size: 13px;
+
+    code {
+      flex: 1;
+    }
+  }
+
+  .install-copy {
+    margin-left: 0;
+  }
+
+  .landing-grid {
+    gap: 160px;
+  }
+
+  .scenarios-intro h2 {
+    font-size: 26px;
+  }
+
+  .scenario {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 12px 14px;
+    padding: 24px 0;
+  }
+
+  .scenario-glyph {
+    width: 24px;
+    height: 24px;
+  }
+
+  .scenario-links {
+    grid-column: 2;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: $narrow) {
+  .landing h1 {
+    font-size: clamp(42px, 14vw, 50px);
+  }
+
+  .cta {
+    height: 46px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .install-line {
+    gap: 6px;
+    padding-left: 10px;
+    font-size: 12px;
+  }
+
+  .install-prompt {
+    display: none;
+  }
+
+  .install-copy {
+    gap: 4px;
+    padding: 0 8px;
+    font-size: 12.5px;
+  }
+
+  .landing-stage-bar {
+    padding-left: 0;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-copy,
+  .landing-stage {
+    animation: none;
+  }
+}

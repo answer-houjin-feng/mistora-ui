@@ -1,10 +1,13 @@
 import { fileURLToPath } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vitest/config'
+import { initialJsBudget, siteCatalog } from './vite.site'
 
 export default defineConfig({
   plugins: [
     vue(),
+    siteCatalog(),
+    initialJsBudget({ raw: 500_000, gzip: 170_000 }),
     {
       // 两个图标包只声明了 MIT。上游 ant-design-icons/LICENSE 与 colors 使用同一份 Ant UED 声明。
       name: 'ant-icon-licenses',
