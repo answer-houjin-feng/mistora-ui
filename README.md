@@ -45,7 +45,7 @@ const dark = ref(false)
 
 ### 组件
 
-`0.2.2` 提供 50 个组件。名称、分类和简介可以从独立入口读取，不会因此加载组件实现：
+`0.2.3` 提供 50 个组件。名称、分类和简介可以从独立入口读取，不会因此加载组件实现：
 
 ```ts
 import { componentCatalog } from '@mistora/ui/catalog'
@@ -107,7 +107,7 @@ node scripts/verify-package.mjs
 
 包格式为 ESM，包含类型声明和显式 CSS 入口。Vue 与 Ant Design Vue 是 peer dependencies，由宿主应用提供。生产包不包含文档站或管理端。
 
-发布前可在新项目中运行 `npm install /path/to/mistora-ui-0.2.2.tgz` 测试本地包，再在仓库中运行 `npm publish ./mistora-ui-0.2.2.tgz --dry-run` 检查发布清单。仓库 CI 仅验证，不会自动公开发布。
+发布前可在新项目中运行 `npm install /path/to/mistora-ui-0.2.3.tgz` 测试本地包，再在仓库中运行 `npm publish ./mistora-ui-0.2.3.tgz --dry-run` 检查发布清单。仓库 CI 仅验证，不会自动公开发布。
 
 ## 参与开发
 
