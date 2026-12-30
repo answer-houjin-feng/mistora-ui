@@ -1,7 +1,9 @@
-@import './controls/style.css';
-@import './business/style.css';
-@import './interaction/style.css';
-@import './performance/style.css';
+@use './colors';
+@use './mixins';
+@use './controls/style' as controls;
+@use './business/style' as business;
+@use './interaction/style' as interaction;
+@use './performance/style' as performance;
 
 .mist-root,
 .mist-glass-card,
@@ -27,24 +29,24 @@
   --mist-blur: 20px;
   color: var(--mist-text);
   color-scheme: light;
-}
 
-.mist-root[data-theme="dark"] {
-  --mist-text: #edf1ff;
-  --mist-muted: #b4bfdb;
-  --mist-surface-rgb: 25 35 66;
-  --mist-opacity: .78;
-  --mist-solid: #192342;
-  --mist-soft: #202d51;
-  --mist-border: rgb(176 195 252 / .21);
-  --mist-highlight: rgb(204 221 255 / .12);
-  --mist-shadow: 0 1px 3px rgb(0 3 18 / .32), 0 16px 42px rgb(0 4 26 / .24);
-  color-scheme: dark;
-}
+  &[data-theme="dark"] {
+    --mist-text: #edf1ff;
+    --mist-muted: #b4bfdb;
+    --mist-surface-rgb: 25 35 66;
+    --mist-opacity: .78;
+    --mist-solid: #192342;
+    --mist-soft: #202d51;
+    --mist-border: rgb(176 195 252 / .21);
+    --mist-highlight: rgb(204 221 255 / .12);
+    --mist-shadow: 0 1px 3px rgb(0 3 18 / .32), 0 16px 42px rgb(0 4 26 / .24);
+    color-scheme: dark;
+  }
 
-.mist-root[data-glass="false"] {
-  --mist-surface: var(--mist-solid);
-  --mist-blur: 0px !important;
+  &[data-glass="false"] {
+    --mist-surface: var(--mist-solid);
+    --mist-blur: 0px !important;
+  }
 }
 
 .mist-glass-card {
@@ -53,9 +55,8 @@
   border: 1px solid var(--mist-border, var(--mist-default-border));
   border-radius: var(--mist-radius, 22px);
   background: var(--mist-surface, #f8faff);
-  box-shadow: inset 0 1px var(--mist-highlight, #fff), var(--mist-shadow, 0 12px 40px rgb(31 54 112 / .08));
-  -webkit-backdrop-filter: blur(var(--mist-blur, 20px)) saturate(145%);
-  backdrop-filter: blur(var(--mist-blur, 20px)) saturate(145%);
+  box-shadow: inset 0 1px var(--mist-highlight, #fff), var(--mist-shadow, 0 12px 40px colors.translucent(31 54 112, .08));
+  @include mixins.backdrop(blur(var(--mist-blur, 20px)) saturate(145%));
 }
 
 .mist-root :is(.ant-btn-default, .ant-input, .ant-input-affix-wrapper, .ant-input-number, .ant-picker):where(:not(:disabled, .ant-btn-dangerous, [class*="-disabled"], [class*="-status-"])),
@@ -71,7 +72,7 @@
 }
 
 .mist-root .ant-btn-primary:not(:where(:disabled)) {
-  box-shadow: 0 3px 10px color-mix(in srgb, var(--mist-accent) 22%, transparent), inset 0 1px rgb(255 255 255 / .24);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--mist-accent) 22%, transparent), inset 0 1px colors.translucent(255 255 255, .24);
 }
 
 .mist-root .ant-table {
@@ -102,8 +103,7 @@
 
 .mist-virtual:focus-visible,
 .mist-virtual-table:has(> .mist-virtual-table-body:focus-visible) {
-  outline: 2px solid var(--mist-accent, #385ce8);
-  outline-offset: 2px;
+  @include mixins.focus-ring(var(--mist-accent, #385ce8));
 }
 
 .mist-virtual-space {
@@ -138,7 +138,7 @@
   border-bottom: 1px solid var(--mist-border, var(--mist-default-border));
 }
 
-/* 外层预留滚动条宽度；内层无预留，横向滚到底时不会少滚一截。 */
+// 外层预留滚动条宽度；内层无预留，横向滚到底时不会少滚一截。
 .mist-virtual-table-head-viewport {
   height: 100%;
   overflow: hidden;
@@ -149,9 +149,11 @@
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
-}
 
-.mist-virtual-table-body:focus-visible { outline: none; }
+  &:focus-visible {
+    outline: none;
+  }
+}
 
 .mist-virtual-table-track {
   box-sizing: border-box;
@@ -178,9 +180,7 @@
   box-sizing: border-box;
   min-width: 0;
   padding-inline: 14px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include mixins.ellipsis;
 }
 
 .mist-virtual-empty {
@@ -207,14 +207,27 @@
   border-bottom: 1px solid var(--mist-border, var(--mist-default-border));
 }
 
-.mist-pro-table-heading { font-weight: 650; }
-.mist-root .mist-pro-table .ant-table { background: transparent; }
-.mist-pro-table .ant-pagination { padding-inline: 16px; }
-.mist-pro-form .ant-input-number { width: 100%; }
+.mist-pro-table-heading {
+  font-weight: 650;
+}
+
+.mist-root .mist-pro-table .ant-table {
+  background: transparent;
+}
+
+.mist-pro-table .ant-pagination {
+  padding-inline: 16px;
+}
+
+.mist-pro-form .ant-input-number {
+  width: 100%;
+}
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .mist-glass-card,
-  .mist-virtual { background: var(--mist-solid, #f8faff); }
+  .mist-virtual {
+    background: var(--mist-solid, #f8faff);
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {

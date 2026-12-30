@@ -24,7 +24,7 @@ export default defineConfig({
   build: {
     cssCodeSplit: true,
     lib: {
-      entry: { index: 'src/index.ts', catalog: 'src/catalog.ts', style: 'src/style.css' },
+      entry: { index: 'src/index.ts', catalog: 'src/catalog.ts', style: 'src/style.scss' },
       formats: ['es'],
       cssFileName: 'style',
     },

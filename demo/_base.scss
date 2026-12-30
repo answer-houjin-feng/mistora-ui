@@ -1,0 +1,107 @@
+@use '../src/mixins';
+
+html {
+  min-width: 320px;
+}
+
+body {
+  margin: 0;
+}
+
+.docs-root {
+  --docs-canvas: #eaf0fd;
+  --docs-sidebar: rgb(248 251 255 / .68);
+  --docs-hero: linear-gradient(112deg, rgb(255 255 255 / .9) 12%, rgb(237 246 255 / .72) 60%, rgb(220 222 254 / .72) 100%);
+  --docs-chip: #edf2ff;
+  --docs-code: #172441;
+  --docs-chrome: rgb(255 255 255 / .55);
+  --docs-brand: #233c8d;
+  --docs-wall-blend: rgb(203 211 252 / .48);
+  --docs-wall-glow: #f8fbff;
+  --docs-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --docs-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --docs-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  min-height: 100vh;
+  isolation: isolate;
+  position: relative;
+  background: var(--docs-canvas);
+  font: 14px/1.55 var(--docs-body);
+
+  &[data-theme="dark"] {
+    --docs-canvas: #101935;
+    --docs-sidebar: rgb(21 29 55 / .8);
+    --docs-hero: linear-gradient(110deg, rgb(25 35 65 / .98) 10%, rgb(35 51 96 / .9) 62%, rgb(49 47 112 / .81) 100%);
+    --docs-chip: #25345c;
+    --docs-code: #101a31;
+    --docs-chrome: rgb(31 43 76 / .83);
+    --docs-brand: #c8d6ff;
+    --docs-wall-blend: rgb(69 61 149 / .32);
+    --docs-wall-glow: #243359;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  :where(h1, h2, h3, p) {
+    margin: 0;
+  }
+
+  :where(a) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :where(button) {
+    font: inherit;
+    cursor: pointer;
+  }
+
+  :where(button, a):focus-visible {
+    @include mixins.focus-ring(var(--mist-accent), 3px);
+  }
+
+  code {
+    font-family: var(--docs-mono);
+  }
+}
+
+.wallpaper {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 95% 0%, var(--docs-wall-blend), transparent 55%),
+    radial-gradient(ellipse at 48% -15%, var(--docs-wall-glow), transparent 60%),
+    linear-gradient(138deg, var(--docs-wall-glow), transparent 53%, var(--docs-wall-blend));
+
+  div {
+    position: absolute;
+    left: 28%;
+    top: 15%;
+    width: 105vw;
+    height: 74vw;
+    transform: rotate(-32deg);
+    border-radius: 49%;
+    border: 1px solid var(--mist-highlight);
+    background: linear-gradient(155deg, transparent 15%, var(--docs-wall-blend) 58%, transparent 80%);
+    box-shadow: 0 -6rem 8rem -7rem var(--docs-wall-glow);
+    opacity: .65;
+
+    &:nth-child(2) {
+      left: 41%;
+      top: 24%;
+      opacity: .56;
+    }
+
+    &:nth-child(3) {
+      left: 56%;
+      top: 36%;
+      opacity: .46;
+    }
+  }
+}

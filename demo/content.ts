@@ -51,7 +51,10 @@ function buildDoc(entry: (typeof componentCatalog)[number]) {
   if (!source) throw new Error(`缺少 ${entry.name} 的交互示例`)
   return {
     ...entry, icon: icons[entry.name], tone: tones[entry.category], api: api[entry.name],
-    code: source.trim().replace('<script setup lang="ts">', `$&\nimport '@mistora/ui/style.css'`),
+    // 示例的局部样式只用标准 CSS，复制到宿主项目时无需安装 Sass。
+    code: source.trim()
+      .replace('<script setup lang="ts">', `$&\nimport '@mistora/ui/style.css'`)
+      .replace('<style scoped lang="scss">', '<style scoped>'),
   }
 }
 export const pages = Object.fromEntries(

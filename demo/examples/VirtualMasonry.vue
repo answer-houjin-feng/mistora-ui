@@ -31,7 +31,7 @@ const itemHeight: VirtualMasonryProps<Card>['itemHeight'] = (card) => card.heigh
   </section>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .mist-masonry-example-card {
   box-sizing: border-box;
   display: grid;

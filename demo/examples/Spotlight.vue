@@ -28,11 +28,45 @@ function execute(command: SpotlightCommand) {
   </div>
 </template>
 
-<style scoped>
-.command-desk { display: grid; justify-items: start; gap: 10px; }
-.launch { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 15px; border: 1px solid var(--mist-border); border-radius: 12px; box-shadow: inset 0 1px var(--mist-highlight), var(--mist-shadow); background: var(--mist-surface); color: var(--mist-text); cursor: pointer; font: inherit; }
-.launch:hover { background: var(--mist-soft); }
-.launch:focus-visible { outline: 2px solid var(--mist-accent); outline-offset: 2px; }
-.launch span { color: var(--mist-muted); font-size: 21px; }
-.command-desk p { margin: 0; font-size: 13px; color: var(--mist-muted); }
+<style scoped lang="scss">
+.command-desk {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--mist-border);
+  border-radius: 12px;
+  box-shadow: inset 0 1px var(--mist-highlight), var(--mist-shadow);
+  background: var(--mist-surface);
+  color: var(--mist-text);
+  cursor: pointer;
+  font: inherit;
+}
+
+.launch:hover {
+  background: var(--mist-soft);
+}
+
+.launch:focus-visible {
+  outline: 2px solid var(--mist-accent);
+  outline-offset: 2px;
+}
+
+.launch span {
+  color: var(--mist-muted);
+  font-size: 21px;
+}
+
+.command-desk p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mist-muted);
+}
 </style>

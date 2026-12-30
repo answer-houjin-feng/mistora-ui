@@ -45,7 +45,7 @@ const dark = ref(false)
 
 ### 组件
 
-`0.2.1` 提供 50 个组件。名称、分类和简介可以从独立入口读取，不会因此加载组件实现：
+`0.2.2` 提供 50 个组件。名称、分类和简介可以从独立入口读取，不会因此加载组件实现：
 
 ```ts
 import { componentCatalog } from '@mistora/ui/catalog'
@@ -107,11 +107,17 @@ node scripts/verify-package.mjs
 
 包格式为 ESM，包含类型声明和显式 CSS 入口。Vue 与 Ant Design Vue 是 peer dependencies，由宿主应用提供。生产包不包含文档站或管理端。
 
-发布前可在新项目中运行 `npm install /path/to/mistora-ui-0.2.1.tgz` 测试本地包，再在仓库中运行 `npm publish ./mistora-ui-0.2.1.tgz --dry-run` 检查发布清单。仓库 CI 仅验证，不会自动公开发布。
+发布前可在新项目中运行 `npm install /path/to/mistora-ui-0.2.2.tgz` 测试本地包，再在仓库中运行 `npm publish ./mistora-ui-0.2.2.tgz --dry-run` 检查发布清单。仓库 CI 仅验证，不会自动公开发布。
 
 ## 参与开发
 
 组件和类型的公共入口是 `src/index.ts`，清单是 `src/catalog.ts`。新增组件时请同时补目录项、`demo/examples/` 可运行示例、`demo/api/` 接口说明和 `tests/` 契约测试。不要把宿主的路由、权限或接口地址引入组件库。调整主题后请核对浅色、深色及关闭玻璃三种状态。
+
+### 样式开发
+
+组件库入口为 `src/style.scss`，文档站入口为 `demo/style.scss`。按功能用 Sass 的 `@use` 组织模块，通用样式写在 `src/_mixins.scss`。主题、强调色和玻璃效果继续使用运行时 CSS 变量。文档站提供复制的示例应保持样式自包含，只使用标准 CSS 语法。
+
+Sass 仅用于开发和构建。发布包仍提供编译好的 `@mistora/ui/style.css`，使用者无需额外配置 Sass。
 
 ## 依赖兼容与许可
 

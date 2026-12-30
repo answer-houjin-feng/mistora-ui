@@ -15,6 +15,10 @@ const statuses = {
   </div>
 </template>
 
-<style scoped>
-.status-demo { display: flex; flex-wrap: wrap; gap: 8px; }
+<style scoped lang="scss">
+.status-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 </style>

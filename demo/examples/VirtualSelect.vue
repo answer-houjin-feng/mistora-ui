@@ -20,6 +20,9 @@ const value = ref<VirtualSelectValue | null>(null)
   </section>
 </template>
 
-<style scoped>
-.mist-select-example { min-block-size: 320px; min-inline-size: 0; }
+<style scoped lang="scss">
+.mist-select-example {
+  min-block-size: 320px;
+  min-inline-size: 0;
+}
 </style>

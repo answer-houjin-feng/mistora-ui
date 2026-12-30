@@ -1,0 +1,6 @@
+@use 'sass:string';
+
+// 保留 CSS 的空格分隔 rgb 语法，避免 Sass 转换成旧式 rgba 后玻璃图层出现舍入色差。
+@function translucent($channels, $opacity) {
+  @return string.unquote("rgb(#{$channels} / #{$opacity})");
+}

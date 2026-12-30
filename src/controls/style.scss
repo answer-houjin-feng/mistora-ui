@@ -1,11 +1,14 @@
-/* 只增强经由适配器创建的实例，保留 Ant 的状态色、尺寸和可访问性。 */
+@use '../colors';
+@use '../mixins';
+
+// 只增强经由适配器创建的实例，保留 Ant 的状态色、尺寸和可访问性。
 .mist-control {
   --mist-control-highlight: inset 0 1px var(--mist-highlight, rgb(255 255 255 / .45));
   --mist-control-shade: color-mix(in srgb, var(--mist-accent, #385ce8) 9%, transparent);
 }
 
 .mist-button.ant-btn-primary:not(.ant-btn-dangerous, :disabled) {
-  background-image: linear-gradient(to bottom, rgb(255 255 255 / .12), transparent);
+  background-image: linear-gradient(to bottom, colors.translucent(255 255 255, .12), transparent);
   box-shadow: var(--mist-control-highlight), 0 3px 12px var(--mist-control-shade);
 }
 
@@ -23,51 +26,81 @@
 .mist-control.ant-switch-checked {
   box-shadow: var(--mist-control-highlight);
 }
-/* 宿主常把 button 的 font 设为 inherit，Ant 的 22px 行高会被单位行高盖掉，文字就会偏上。 */
+
+// 宿主常把 button 的 font 设为 inherit，Ant 的 22px 行高会被单位行高盖掉，文字就会偏上。
 .mist-control.ant-switch,
 .mist-control.ant-switch .ant-switch-inner-checked,
 .mist-control.ant-switch .ant-switch-inner-unchecked {
   line-height: 22px;
 }
+
 .mist-control.ant-switch.ant-switch-small,
 .mist-control.ant-switch.ant-switch-small .ant-switch-inner-checked,
 .mist-control.ant-switch.ant-switch-small .ant-switch-inner-unchecked {
   line-height: 16px;
 }
 
-.mist-control.ant-tag { border-radius: 7px; }
-.mist-control.ant-alert { border-radius: 13px; }
+.mist-control.ant-tag {
+  border-radius: 7px;
+}
+
+.mist-control.ant-alert {
+  border-radius: 13px;
+}
+
 .mist-control.ant-slider .ant-slider-rail,
 .mist-control.ant-progress .ant-progress-inner,
 .mist-control.ant-tabs .ant-tabs-nav::before {
   border-color: var(--mist-border);
   background-color: var(--mist-control-shade);
 }
+
 .mist-control.ant-progress .ant-progress-text,
 .mist-control.ant-statistic .ant-statistic-content,
-.mist-control.ant-pagination .ant-pagination-item { font-variant-numeric: tabular-nums; }
+.mist-control.ant-pagination .ant-pagination-item {
+  font-variant-numeric: tabular-nums;
+}
+
 .mist-control.ant-steps .ant-steps-item-process .ant-steps-item-icon {
   box-shadow: 0 0 0 4px var(--mist-control-shade);
 }
-.mist-control.ant-checkbox-wrapper .ant-checkbox-inner { border-radius: 5px; }
+
+.mist-control.ant-checkbox-wrapper .ant-checkbox-inner {
+  border-radius: 5px;
+}
+
 .mist-control.ant-pagination .ant-pagination-item-active {
   background: var(--mist-control-shade);
 }
+
 .mist-control.ant-statistic .ant-statistic-title,
 .mist-control.ant-slider .ant-slider-mark-text,
 .mist-control.ant-pagination .ant-select-open .ant-select-selection-item {
   color: var(--mist-muted, #536283);
 }
+
 .mist-badge .ant-badge-count:not([class*="ant-badge-color-"], [class*="ant-badge-status-"]) {
   color: #fff;
   background-color: #bc2538;
 }
-.mist-root[data-theme="light"] .mist-tag.ant-tag-green { color: #276e16; }
-.mist-control.ant-empty .ant-empty-description { color: var(--mist-muted, currentColor); }
-.mist-control.ant-spin .ant-spin-text { text-shadow: none; }
-.mist-control.ant-skeleton .ant-skeleton-paragraph li { border-radius: 7px; }
 
-/* 使用局部主题类而非修改 document.body，让不同 Provider 的浮层可以同时存在。 */
+.mist-root[data-theme="light"] .mist-tag.ant-tag-green {
+  color: #276e16;
+}
+
+.mist-control.ant-empty .ant-empty-description {
+  color: var(--mist-muted, currentColor);
+}
+
+.mist-control.ant-spin .ant-spin-text {
+  text-shadow: none;
+}
+
+.mist-control.ant-skeleton .ant-skeleton-paragraph li {
+  border-radius: 7px;
+}
+
+// 使用局部主题类而非修改 document.body，让不同 Provider 的浮层可以同时存在。
 .mist-layer {
   --mist-layer-solid: #fafcff;
   --mist-layer-ink: #172648;
@@ -76,6 +109,7 @@
   --mist-layer-background: color-mix(in srgb, var(--mist-layer-solid) 91%, transparent);
   --mist-layer-filter: blur(var(--mist-blur, 20px)) saturate(140%);
 }
+
 .mist-layer-dark {
   --mist-layer-solid: #192342;
   --mist-layer-ink: #edf1ff;
@@ -83,6 +117,7 @@
   --mist-layer-shadow: 0 14px 46px rgb(0 3 18 / .36);
   color-scheme: dark;
 }
+
 .mist-layer-solid {
   --mist-layer-background: var(--mist-layer-solid);
   --mist-layer-filter: none;
@@ -93,30 +128,43 @@
   background: var(--mist-layer-background);
   border: 1px solid var(--mist-layer-rim);
   box-shadow: var(--mist-layer-shadow);
-  -webkit-backdrop-filter: var(--mist-layer-filter);
-  backdrop-filter: var(--mist-layer-filter);
+  @include mixins.backdrop(var(--mist-layer-filter));
 }
-.mist-layer .ant-modal-header { background: transparent; }
-.mist-layer .ant-modal-content { border-radius: 18px; }
-.mist-layer .ant-message-notice-content { border-radius: 12px; }
-.mist-layer.ant-notification-notice { border-radius: 16px; }
 
-/* 重复类名是为了压过 Ant 运行时注入的 hash 选择器，避免玻璃背景和箭头色被盖掉。 */
+.mist-layer .ant-modal-header {
+  background: transparent;
+}
+
+.mist-layer .ant-modal-content {
+  border-radius: 18px;
+}
+
+.mist-layer .ant-message-notice-content {
+  border-radius: 12px;
+}
+
+.mist-layer.ant-notification-notice {
+  border-radius: 16px;
+}
+
+// 重复类名是为了压过 Ant 运行时注入的 hash 选择器，避免玻璃背景和箭头色被盖掉。
 .mist-layer.ant-tooltip.ant-tooltip .ant-tooltip-inner {
   color: var(--mist-layer-ink);
   background: var(--mist-layer-background);
   border: 1px solid var(--mist-layer-rim);
   box-shadow: var(--mist-layer-shadow);
-  -webkit-backdrop-filter: var(--mist-layer-filter);
-  backdrop-filter: var(--mist-layer-filter);
+  @include mixins.backdrop(var(--mist-layer-filter));
   border-radius: 8px;
 }
+
 .mist-layer:is(.ant-tooltip, .ant-popover, .ant-picker-dropdown):is(.ant-tooltip, .ant-popover, .ant-picker-dropdown) {
   --antd-arrow-background-color: var(--mist-layer-solid);
 }
+
 .mist-layer.ant-picker-dropdown.ant-picker-dropdown .ant-picker-range-arrow::before {
   background: var(--mist-layer-solid);
 }
+
 @media (prefers-reduced-transparency: reduce) {
   .mist-layer {
     --mist-layer-background: var(--mist-layer-solid);

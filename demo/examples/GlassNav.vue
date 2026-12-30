@@ -23,9 +23,33 @@ const current = computed(() => views.find(item => item.value === view.value))
   </div>
 </template>
 
-<style scoped>
-.workspace { display: grid; justify-items: start; gap: 16px; }
-.summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; padding: 13px 18px; align-self: stretch; border: 1px solid var(--mist-border); border-radius: 14px; background: var(--mist-surface); }
-.summary strong { font-size: 28px; font-variant-numeric: tabular-nums; line-height: 1.2; }
-.summary span { color: var(--mist-muted); font-size: 13px; }
+<style scoped lang="scss">
+.workspace {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 13px 18px;
+  align-self: stretch;
+  border: 1px solid var(--mist-border);
+  border-radius: 14px;
+  background: var(--mist-surface);
+}
+
+.summary strong {
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.summary span {
+  color: var(--mist-muted);
+  font-size: 13px;
+}
 </style>
