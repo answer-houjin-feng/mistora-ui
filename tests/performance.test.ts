@@ -1,6 +1,7 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { VirtualList, VirtualTable } from '../src'
 import { VirtualMasonry, VirtualSelect, VirtualTree } from '../src/performance'
 import type { VirtualTreeNode } from '../src/performance'
 
@@ -20,7 +21,13 @@ beforeEach(() => {
   vi.stubGlobal('ResizeObserver', TestResizeObserver)
   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => viewportWidth)
   vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) {
-    return Number.parseFloat(this.style.height) || 0
+    const own = Number.parseFloat(this.style.height)
+    if (own) return own
+    if (this.classList.contains('mist-virtual-table-body')) {
+      const parentHeight = Number.parseFloat(this.parentElement?.style.height ?? '')
+      return parentHeight ? Math.max(0, parentHeight - 44) : 0
+    }
+    return 0
   })
   vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockImplementation(function (this: HTMLElement) {
     const space = this.querySelector<HTMLElement>('.mist-virtual-space')
@@ -101,20 +108,22 @@ describe('VirtualSelect', () => {
     }))
     const wrapper = mount(VirtualSelect, { props: { options, value: 9_995, listHeight: 144 }, attachTo: document.body })
     const input = wrapper.get<HTMLInputElement>('[role="combobox"]')
-    const activeOption = () => wrapper.findAll('[role="option"]').find((option) => option.attributes('id') === input.attributes('aria-activedescendant'))
+    const panel = () => document.body.querySelector<HTMLElement>('.mist-virtual-select-panel')
+    const optionsInPanel = () => [...(panel()?.querySelectorAll('[role="option"]') ?? [])]
+    const activeOption = () => optionsInPanel().find((option) => option.getAttribute('id') === input.attributes('aria-activedescendant'))
 
     expect(input.element.value).toBe('档案 9995')
     input.element.focus()
-    await vi.waitFor(() => expect(activeOption()?.text()).toBe('档案 9995'))
-    expect(wrapper.get<HTMLElement>('.mist-virtual-select-panel').element.scrollTop).toBeGreaterThan(300_000)
-    expect(wrapper.findAll('[role="option"]').length).toBeLessThan(30)
+    await vi.waitFor(() => expect(activeOption()?.textContent).toBe('档案 9995'))
+    expect(panel()?.scrollTop).toBeGreaterThan(300_000)
+    expect(optionsInPanel().length).toBeLessThan(30)
 
     await input.setValue('  ALPHA ')
-    await vi.waitFor(() => expect(activeOption()?.text()).toBe('Alpha 0'))
-    await wrapper.get('[aria-disabled="true"]').trigger('click')
+    await vi.waitFor(() => expect(activeOption()?.textContent).toBe('Alpha 0'))
+    panel()?.querySelector('[aria-disabled="true"]')?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     expect(wrapper.emitted('update:value')).toBeUndefined()
     await input.trigger('keydown', { key: 'ArrowDown' })
-    expect(activeOption()?.text()).toBe('Alpha 2')
+    expect(activeOption()?.textContent).toBe('Alpha 2')
     await input.trigger('keydown', { key: 'Enter' })
     expect(wrapper.emitted('update:value')).toEqual([[2]])
     expect(wrapper.emitted('change')).toEqual([[2, options[2]]])
@@ -138,9 +147,9 @@ describe('VirtualSelect', () => {
     try {
       input.element.focus()
       await input.setValue('无匹配')
-      expect(wrapper.get('[role="status"]').text()).toBe('未找到：无匹配')
+      expect(document.body.querySelector('[role="status"]')?.textContent).toBe('未找到：无匹配')
       await input.trigger('keydown', { key: 'Escape' })
-      expect(wrapper.find('[role="listbox"]').exists()).toBe(false)
+      expect(document.body.querySelector('[role="listbox"]')).toBeNull()
       expect(input.element.value).toBe('')
       expect(document.activeElement).toBe(input.element)
 
@@ -148,13 +157,123 @@ describe('VirtualSelect', () => {
       expect(input.attributes('aria-expanded')).toBe('true')
       outside.focus()
       await nextTick()
-      expect(wrapper.find('[role="listbox"]').exists()).toBe(false)
+      expect(document.body.querySelector('[role="listbox"]')).toBeNull()
       await wrapper.setProps({ disabled: true })
       await input.trigger('keydown', { key: 'ArrowDown' })
       expect(input.element.disabled).toBe(true)
       expect(input.attributes('aria-expanded')).toBe('false')
     } finally {
       outside.remove()
+    }
+  })
+
+  it('弹层移出文档流并挂到最近主题容器，跟随滚动且不撑开布局', async () => {
+    const host = document.createElement('div')
+    host.className = 'mist-root'
+    host.style.cssText = 'height: 80px; overflow: auto;'
+    document.body.append(host)
+    const wrapper = mount(VirtualSelect, {
+      attachTo: host,
+      props: { options: [{ value: 'a', label: '选项甲' }, { value: 'b', label: '选项乙' }], listHeight: 120 },
+    })
+    const field = wrapper.get<HTMLElement>('.mist-virtual-select-field')
+    const rect = { top: 40, bottom: 80, left: 24, width: 220, height: 40, right: 244, x: 24, y: 40, toJSON: () => ({}) }
+    vi.spyOn(field.element, 'getBoundingClientRect').mockReturnValue(rect as DOMRect)
+    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(640)
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(800)
+    try {
+      const before = host.scrollHeight
+      wrapper.get<HTMLInputElement>('[role="combobox"]').element.focus()
+      await vi.waitFor(() => expect(document.body.querySelector('.mist-virtual-select-panel')).toBeTruthy())
+      const panel = document.body.querySelector<HTMLElement>('.mist-virtual-select-panel')
+      expect(wrapper.element.contains(panel)).toBe(false)
+      expect(panel?.closest('.mist-root')).toBe(host)
+      expect(panel?.style.position).toBe('fixed')
+      expect(panel?.style.width).toBe('220px')
+      expect(Number.parseFloat(panel?.style.left ?? '')).toBe(24)
+      expect(Number.parseFloat(panel?.style.top ?? '')).toBeGreaterThanOrEqual(80)
+      expect(host.scrollHeight).toBe(before)
+
+      rect.top = 600
+      rect.bottom = 640
+      rect.y = 600
+      host.dispatchEvent(new Event('scroll'))
+      window.dispatchEvent(new Event('resize'))
+      await vi.waitFor(() => expect(Number.parseFloat(panel?.style.top ?? '')).toBeLessThan(600))
+
+      await wrapper.get('[role="combobox"]').trigger('keydown', { key: 'Tab' })
+      expect(document.body.querySelector('.mist-virtual-select-panel')).toBeNull()
+    } finally {
+      wrapper.unmount()
+      host.remove()
+    }
+  })
+
+  it('没有主题容器时弹层回退到 body，并在卸载后移除监听', async () => {
+    const add = vi.spyOn(window, 'addEventListener')
+    const remove = vi.spyOn(window, 'removeEventListener')
+    const wrapper = mount(VirtualSelect, {
+      attachTo: document.body,
+      props: { options: [{ value: 'a', label: '选项甲' }] },
+    })
+    try {
+      wrapper.get<HTMLInputElement>('[role="combobox"]').element.focus()
+      await vi.waitFor(() => expect(document.body.querySelector('.mist-virtual-select-panel')).toBeTruthy())
+      const panel = document.body.querySelector('.mist-virtual-select-panel')
+      expect(panel?.parentElement).toBe(document.body)
+      expect(add.mock.calls.some(([type, , options]) => type === 'scroll' && options === true)).toBe(true)
+      wrapper.unmount()
+      expect(document.body.querySelector('.mist-virtual-select-panel')).toBeNull()
+      expect(remove.mock.calls.some(([type, , options]) => type === 'scroll' && options === true)).toBe(true)
+    } finally {
+      if (wrapper.exists()) wrapper.unmount()
+    }
+  })
+})
+
+describe('VirtualList 与 VirtualTable', () => {
+  it('用像素尺寸校验高度，万行只挂载可见行并可滚动到指定索引', async () => {
+    const items = Array.from({ length: 10_000 }, (_, index) => ({ id: index, name: `成员 ${index}` }))
+    const list = mount(VirtualList<(typeof items)[number]>, {
+      props: { items, itemKey: 'id', height: Number.NaN, rowHeight: 32, overscan: 2 },
+      slots: { default: ({ item }: { item: (typeof items)[number] }) => item.name },
+      attachTo: document.body,
+    })
+    const table = mount(VirtualTable<(typeof items)[number]>, {
+      props: {
+        dataSource: items,
+        rowKey: 'id',
+        height: Number.POSITIVE_INFINITY,
+        rowHeight: 32,
+        overscan: 2,
+        columns: [{ title: '名称', dataIndex: 'name' }],
+      },
+      attachTo: document.body,
+    })
+    try {
+      expect(list.get<HTMLElement>('.mist-virtual-list').element.style.height).toBe('1px')
+      expect(table.get<HTMLElement>('.mist-virtual-table').element.style.height).toBe('1px')
+      await list.setProps({ height: 160 })
+      await table.setProps({ height: 204 })
+      resizeCallbacks.forEach((callback) => callback())
+      await nextTick()
+      await vi.waitFor(() => expect(list.findAll('[data-virtual-row]').length).toBeGreaterThan(0))
+      await vi.waitFor(() => expect(table.findAll('[data-virtual-row]').length).toBeGreaterThan(0))
+      expect(list.findAll('[data-virtual-row]').length).toBeLessThan(20)
+      expect(table.findAll('[data-virtual-row]').length).toBeLessThan(20)
+
+      list.vm.scrollToIndex(9_999)
+      table.vm.scrollToIndex(9_999)
+      await nextTick()
+      await vi.waitFor(() => expect(list.text()).toContain('成员 9999'))
+      await vi.waitFor(() => expect(table.text()).toContain('成员 9999'))
+      expect(list.findAll('[data-virtual-row]').length).toBeLessThan(20)
+      expect(table.findAll('[data-virtual-row]').length).toBeLessThan(20)
+      expect(list.get<HTMLElement>('.mist-virtual-list').element.scrollTop).toBeGreaterThan(300_000)
+      expect(table.get<HTMLElement>('.mist-virtual-table-body').element.scrollTop).toBeGreaterThan(300_000)
+    } finally {
+      list.unmount()
+      table.unmount()
     }
   })
 })

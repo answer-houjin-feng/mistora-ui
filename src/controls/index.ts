@@ -11,7 +11,7 @@ export const Avatar: MistControl<typeof Ant.Avatar> = /* @__PURE__ */ adapt('Ava
 
 export const Input: MistControl<typeof Ant.Input> = /* @__PURE__ */ adapt('Input', Ant.Input)
 export const InputNumber: MistControl<typeof Ant.InputNumber> = /* @__PURE__ */ adapt('InputNumber', Ant.InputNumber)
-export const Select: MistControl<typeof Ant.Select> = /* @__PURE__ */ adapt('Select', Ant.Select, 'popupClassName')
+export { Select } from './Select'
 export const Switch: MistControl<typeof Ant.Switch> = /* @__PURE__ */ adapt('Switch', Ant.Switch)
 export const Checkbox: MistControl<typeof Ant.Checkbox> = /* @__PURE__ */ adapt('Checkbox', Ant.Checkbox)
 export const RadioGroup: MistControl<typeof Ant.RadioGroup> = /* @__PURE__ */ adapt('RadioGroup', Ant.RadioGroup)

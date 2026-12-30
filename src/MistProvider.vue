@@ -3,7 +3,7 @@ import { computed, provide } from 'vue'
 import { ConfigProvider, theme } from 'ant-design-vue'
 import type { CSSProperties } from 'vue'
 import type { MistProviderProps } from './types'
-import { layerTheme } from './surface'
+import { layerBlur, layerTheme } from './surface'
 
 defineOptions({ inheritAttrs: false })
 
@@ -14,10 +14,10 @@ const props = withDefaults(defineProps<MistProviderProps>(), {
   blur: 20,
 })
 
-provide(layerTheme, computed(() => `mist-layer-${props.mode}${props.glass ? '' : ' mist-layer-solid'}`))
-
 const clamp = (value: number, limit: number, fallback: number) =>
   Number.isFinite(value) ? Math.min(limit, Math.max(0, value)) : fallback
+provide(layerTheme, computed(() => `mist-layer-${props.mode}${props.glass ? '' : ' mist-layer-solid'}`))
+provide(layerBlur, computed(() => props.glass ? clamp(props.blur, 100, 20) : 0))
 const appearance = computed<CSSProperties>(() => {
   const opacity = props.mode === 'dark' ? .78 : .72
   return {

@@ -1,5 +1,6 @@
 <script setup lang="ts" generic="T">
 import { computed, ref } from 'vue'
+import { sizeInPixels } from './performance/dimensions'
 import type { VirtualColumn, VirtualTableProps } from './types'
 import { readField, useFixedRows } from './virtual'
 
@@ -19,13 +20,13 @@ const headViewport = ref<HTMLElement | null>(null)
 const scrollElement = ref<HTMLElement | null>(null)
 const { rows, totalSize, scrollToIndex } = useFixedRows({
   items: () => props.dataSource,
-  rowHeight: () => props.rowHeight,
-  overscan: () => props.overscan,
+  rowHeight: () => sizeInPixels(props.rowHeight),
+  overscan: () => sizeInPixels(props.overscan, 0),
   key: () => props.rowKey,
   scrollElement,
 })
 const tableStyle = computed(() => ({
-  height: `${props.height}px`,
+  height: `${sizeInPixels(props.height)}px`,
   '--mist-table-columns': props.columns.map(({ width }) =>
     width && width > 0 ? `${width}px` : `minmax(${MIN_COLUMN_WIDTH}px, 1fr)`,
   ).join(' ') || '1fr',

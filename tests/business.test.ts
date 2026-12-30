@@ -1,11 +1,84 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
+import { MistProvider } from '../src'
 import { CopyText, PermissionButton, ProDescriptions, ProSearch, ProUpload, StatusTag } from '../src/business'
 
 afterEach(() => vi.restoreAllMocks())
 
 describe('业务组件', () => {
+  it('默认文本、密码和多行可清空，Select 真实挂载下拉，数字框不传 allowClear', async () => {
+    const wrapper = mount(defineComponent({
+      components: { MistProvider, ProSearch },
+      data: () => ({
+        filters: { keyword: '藤枝', secret: 'hidden', note: '备注', owner: 'lin', count: 3 },
+        fields: [
+          { name: 'keyword', label: '项目' },
+          { name: 'secret', label: '口令', type: 'password' },
+          { name: 'note', label: '说明', type: 'textarea' },
+          { name: 'owner', label: '负责人', type: 'select', options: [{ label: '林夏', value: 'lin' }, { label: '北屿', value: 'bei' }] },
+          { name: 'count', label: '数量', type: 'number' },
+        ],
+      }),
+      template: '<MistProvider mode="dark" :glass="false"><ProSearch v-model="filters" :fields="fields" :collapsed-count="5" /></MistProvider>',
+    }), { attachTo: document.body })
+    try {
+      const keyword = wrapper.get<HTMLInputElement>('input:not([type="password"])')
+      expect(keyword.element.value).toBe('藤枝')
+      expect(wrapper.find('.ant-input-clear-icon').exists()).toBe(true)
+      await wrapper.get('.ant-input-clear-icon').trigger('click')
+      const afterKeyword = wrapper.getComponent(ProSearch).emitted('update:modelValue') ?? []
+      expect(afterKeyword.length).toBeGreaterThan(0)
+      const keywordValues = afterKeyword[afterKeyword.length - 1]?.[0] as { keyword?: string; secret?: string; note?: string; owner?: string; count?: number }
+      expect(keywordValues).toMatchObject({ secret: 'hidden', note: '备注', owner: 'lin', count: 3 })
+      expect(keywordValues.keyword ?? '').toBe('')
+
+      const password = wrapper.get<HTMLInputElement>('input[type="password"]')
+      expect(password.element.value).toBe('hidden')
+      const passwordClear = wrapper.get('.ant-input-password').find('.ant-input-clear-icon')
+      expect(passwordClear.exists()).toBe(true)
+      await wrapper.get('.ant-input-password-icon').trigger('click')
+      expect(wrapper.get<HTMLInputElement>('.ant-input-password input').attributes('type')).toBe('text')
+      await passwordClear.trigger('click')
+      const afterSecret = wrapper.getComponent(ProSearch).emitted('update:modelValue') ?? []
+      expect(afterSecret.length).toBeGreaterThan(0)
+      const secretValues = afterSecret[afterSecret.length - 1]?.[0] as { secret?: string }
+      expect(secretValues.secret ?? '').toBe('')
+
+      const textarea = wrapper.get('textarea')
+      expect((textarea.element as HTMLTextAreaElement).value).toBe('备注')
+      const textareaClear = wrapper.get('.ant-input-textarea-affix-wrapper, .ant-input-affix-wrapper-textarea-with-clear-btn').find('.ant-input-clear-icon')
+      expect(textareaClear.exists()).toBe(true)
+      await textareaClear.trigger('click')
+      const afterNote = wrapper.getComponent(ProSearch).emitted('update:modelValue') ?? []
+      expect(afterNote.length).toBeGreaterThan(0)
+      const noteValues = afterNote[afterNote.length - 1]?.[0] as { note?: string }
+      expect(noteValues.note ?? '').toBe('')
+
+      const number = wrapper.get('.ant-input-number')
+      expect(number.find('.ant-input-clear-icon').exists()).toBe(false)
+      expect(number.attributes('allow-clear')).toBeUndefined()
+      expect(wrapper.get('.ant-input-number input').attributes('allow-clear')).toBeUndefined()
+
+      await wrapper.get('.ant-select-selector').trigger('mousedown')
+      await vi.waitFor(() => expect(document.body.querySelector('.ant-select-dropdown')).toBeTruthy())
+      const dropdown = document.body.querySelector('.ant-select-dropdown')
+      expect(dropdown?.textContent).toContain('林夏')
+      expect(dropdown?.className).toContain('mist-layer-dark')
+      expect(dropdown?.className).toContain('mist-layer-solid')
+      const option = [...(dropdown?.querySelectorAll('.ant-select-item-option') ?? [])].find(item => item.textContent?.includes('北屿'))
+      option?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+      await vi.waitFor(() => expect(wrapper.getComponent(ProSearch).emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({ owner: 'bei' }))
+      await wrapper.get('.ant-select-clear').trigger('mousedown')
+      await vi.waitFor(() => {
+        const latest = wrapper.getComponent(ProSearch).emitted('update:modelValue')?.at(-1)?.[0] as { owner?: string }
+        expect(latest.owner == null || latest.owner === '').toBe(true)
+      })
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   it('查询表单保留收起条件，校验失败时展开，重置所有查询字段', async () => {
     const wrapper = mount(defineComponent({
       components: { ProSearch },

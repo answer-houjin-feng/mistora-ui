@@ -143,11 +143,11 @@
   cursor: not-allowed;
 }
 
-.mist-virtual-select-panel {
-  position: absolute;
-  z-index: 5;
-  inset: calc(100% + 6px) 0 auto;
-  box-sizing: content-box;
+.mist-virtual.mist-virtual-select-panel {
+  position: fixed;
+  z-index: 1050;
+  inset: auto;
+  box-sizing: border-box;
   border-radius: 10px;
   background: var(--mist-solid, #f8faff);
   box-shadow: var(--mist-shadow, 0 12px 32px colors.translucent(31 54 112, .14));

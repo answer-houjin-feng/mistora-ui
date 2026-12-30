@@ -12,6 +12,7 @@ export const interactionApi = {
     ['commands', 'readonly SpotlightCommand[]', '必填', '每条指令需要唯一 id、label；可加 description、group、keywords、shortcut 及 disabled。shortcut 仅展示。'],
     ['title', 'string', '快捷指令', '弹层标题。'],
     ['placeholder', 'string', '搜索指令…', '搜索框占位提示；搜索匹配标题、说明、分组和关键词。'],
+    ['maxResults', 'number', '不限', '按现有关键词规则匹配后最多返回的指令数；达到上限即停止继续匹配。'],
     ['@select', '(command: SpotlightCommand) => void', '—', '点击或 Enter 执行选中的指令并请求关闭。Escape 只关闭。'],
     ['#command', '{ command, active }', '指令文案', '自定义选项内容，不应包含交互控件。'],
     ['#empty', '—', '未找到相关指令', '自定义无匹配结果时的提示。'],

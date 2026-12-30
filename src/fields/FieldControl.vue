@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Input, InputNumber, Select, Switch } from 'ant-design-vue'
+import { Input, InputNumber, Switch } from 'ant-design-vue'
+import { Select } from '../controls/Select'
 import type { ProFormField, ProFormValue } from '../types'
 
 withDefaults(defineProps<{ field: ProFormField; value: ProFormValue; allowClear?: boolean }>(), {
@@ -32,6 +33,7 @@ const emit = defineEmits<{ changeValue: [value: unknown] }>()
     :value="value as string | undefined"
     :placeholder="field.placeholder"
     :disabled="field.disabled"
+    :allow-clear="allowClear"
     @update:value="emit('changeValue', $event)"
   />
 </template>

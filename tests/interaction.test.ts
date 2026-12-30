@@ -67,6 +67,8 @@ describe('Spotlight', () => {
       expect(options[2].attributes('aria-selected')).toBe('true')
       await input.setValue('没有')
       expect(wrapper.get('[role="status"]').text()).toBe('没有指令')
+      expect(wrapper.get('[role="listbox"]').attributes('id')).toBe(input.attributes('aria-controls'))
+      expect(input.attributes('aria-expanded')).toBe('true')
       expect(input.attributes('aria-activedescendant')).toBeUndefined()
       await input.setValue('ＮＥＷ 项目')
       expect(wrapper.findAll('[role="option"]')).toHaveLength(1)
@@ -86,6 +88,97 @@ describe('Spotlight', () => {
       wrapper.unmount()
     }
     expect(document.querySelector('.mist-spotlight')).toBeNull()
+  })
+
+  it('按规范化关键词匹配后只返回前 N 条，空态保留 listbox 且键盘选择一致', async () => {
+    const commands = [
+      { id: 'alpha', label: 'Alpha 项目', keywords: ['new'] },
+      { id: 'beta', label: 'Beta 项目', keywords: ['new'] },
+      { id: 'gamma', label: 'Gamma 项目', keywords: ['new'], disabled: true },
+      { id: 'delta', label: 'Delta 项目', keywords: ['new'] },
+    ]
+    const wrapper = mount(defineComponent({
+      components: { Spotlight },
+      data: () => ({ open: true, commands, maxResults: 2 }),
+      template: '<div class="mist-root"><Spotlight v-model:open="open" :commands="commands" :max-results="maxResults" /></div>',
+    }), { attachTo: document.body })
+    try {
+      await nextTick()
+      const input = wrapper.get<HTMLInputElement>('[role="combobox"]')
+      const list = wrapper.get('[role="listbox"]')
+      expect(input.attributes('aria-controls')).toBe(list.attributes('id'))
+      expect(input.attributes('aria-expanded')).toBe('true')
+      await input.setValue('ＮＥＷ')
+      expect(wrapper.findAll('[role="option"]').map(option => option.text())).toEqual(['Alpha 项目', 'Beta 项目'])
+      expect(wrapper.findAll('[role="option"]')).toHaveLength(2)
+      await input.trigger('keydown', { key: 'ArrowDown' })
+      expect(wrapper.findAll('[role="option"]')[1]?.attributes('aria-selected')).toBe('true')
+      await input.trigger('keydown', { key: 'Enter' })
+      expect(wrapper.getComponent(Spotlight).emitted('select')).toEqual([[commands[1]]])
+
+      await wrapper.setData({ open: true, maxResults: 2 })
+      await nextTick()
+      const reopened = wrapper.get<HTMLInputElement>('[role="combobox"]')
+      await reopened.setValue('没有')
+      const emptyList = wrapper.get('[role="listbox"]')
+      expect(emptyList.attributes('id')).toBe(list.attributes('id'))
+      expect(wrapper.findAll('[role="option"]')).toHaveLength(0)
+      expect(wrapper.get('[role="status"]').text()).toContain('未找到相关指令')
+      expect(emptyList.element.contains(wrapper.get('[role="status"]').element)).toBe(false)
+      expect(reopened.attributes('aria-controls')).toBe(emptyList.attributes('id'))
+      expect(reopened.attributes('aria-expanded')).toBe('true')
+      expect(reopened.attributes('aria-activedescendant')).toBeUndefined()
+      await reopened.trigger('keydown', { key: 'ArrowDown' })
+      expect(reopened.attributes('aria-activedescendant')).toBeUndefined()
+      await reopened.trigger('keydown', { key: 'Enter' })
+      expect(wrapper.getComponent(Spotlight).emitted('select')).toHaveLength(1)
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('上限为 0 或负数时不返回结果，超出上限的匹配命令不会出现，空字符串 id 仍可选', async () => {
+    const commands = [
+      { id: '', label: '空编号指令', keywords: ['blank'] },
+      { id: 'keep', label: '保留指令', keywords: ['limit'] },
+      { id: 'later', label: '上限之后', keywords: ['limit'] },
+    ]
+    const wrapper = mount(defineComponent({
+      components: { Spotlight },
+      data: () => ({ open: true, commands, maxResults: 1 as number | undefined }),
+      template: '<div class="mist-root"><Spotlight v-model:open="open" :commands="commands" :max-results="maxResults" /></div>',
+    }), { attachTo: document.body })
+    try {
+      await nextTick()
+      const input = wrapper.get<HTMLInputElement>('[role="combobox"]')
+      expect(input.attributes('aria-expanded')).toBe('true')
+      expect(wrapper.findAll('[role="option"]').map(option => option.text())).toEqual(['空编号指令'])
+      expect(input.attributes('aria-activedescendant')).toBe(wrapper.get('[role="option"]').attributes('id'))
+      await input.trigger('keydown', { key: 'Enter' })
+      expect(wrapper.getComponent(Spotlight).emitted('select')).toEqual([[commands[0]]])
+
+      await wrapper.setData({ open: true, maxResults: 1 })
+      await nextTick()
+      const limited = wrapper.get<HTMLInputElement>('[role="combobox"]')
+      await limited.setValue('limit')
+      expect(wrapper.findAll('[role="option"]').map(option => option.text())).toEqual(['保留指令'])
+      expect(wrapper.text()).not.toContain('上限之后')
+
+      await wrapper.setData({ maxResults: 0 })
+      await nextTick()
+      expect(wrapper.findAll('[role="option"]')).toHaveLength(0)
+      expect(wrapper.get('[role="listbox"]').attributes('id')).toBeTruthy()
+      expect(wrapper.get('[role="status"]').text()).toContain('未找到相关指令')
+      expect(wrapper.get<HTMLInputElement>('[role="combobox"]').attributes('aria-activedescendant')).toBeUndefined()
+
+      await wrapper.setData({ maxResults: -2 })
+      await nextTick()
+      expect(wrapper.findAll('[role="option"]')).toHaveLength(0)
+      await wrapper.get<HTMLInputElement>('[role="combobox"]').trigger('keydown', { key: 'Enter' })
+      expect(wrapper.getComponent(Spotlight).emitted('select')).toHaveLength(1)
+    } finally {
+      wrapper.unmount()
+    }
   })
 })
 

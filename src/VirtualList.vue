@@ -1,5 +1,6 @@
 <script setup lang="ts" generic="T">
 import { ref } from 'vue'
+import { sizeInPixels } from './performance/dimensions'
 import type { VirtualListProps } from './types'
 import { useFixedRows } from './virtual'
 
@@ -16,8 +17,8 @@ defineSlots<{
 const scrollElement = ref<HTMLElement | null>(null)
 const { rows, totalSize, scrollToIndex } = useFixedRows({
   items: () => props.items,
-  rowHeight: () => props.rowHeight,
-  overscan: () => props.overscan,
+  rowHeight: () => sizeInPixels(props.rowHeight),
+  overscan: () => sizeInPixels(props.overscan, 0),
   key: () => props.itemKey,
   scrollElement,
 })
@@ -26,7 +27,7 @@ defineExpose({ scrollToIndex })
 </script>
 
 <template>
-  <div ref="scrollElement" class="mist-virtual mist-virtual-list" :style="{ height: `${height}px` }" tabindex="0" role="region" aria-label="虚拟列表">
+  <div ref="scrollElement" class="mist-virtual mist-virtual-list" :style="{ height: `${sizeInPixels(height)}px` }" tabindex="0" role="region" aria-label="虚拟列表">
     <div v-if="items.length" class="mist-virtual-space" role="list" :style="{ height: `${totalSize}px` }">
       <div
         v-for="row in rows"

@@ -4,6 +4,34 @@ import { defineComponent } from 'vue'
 import { ProForm, ProTable, VirtualList, VirtualTable } from '../src'
 
 describe('增强组件', () => {
+  it('ProForm 默认不显示清空，并保留 Password 与 TextArea 的原生能力', async () => {
+    const wrapper = mount(defineComponent({
+      components: { ProForm },
+      data: () => ({
+        model: { secret: 'hidden', note: '备注', owner: 'lin' },
+        fields: [
+          { name: 'secret', label: '口令', type: 'password' },
+          { name: 'note', label: '说明', type: 'textarea' },
+          { name: 'owner', label: '负责人', type: 'select', options: [{ label: '林夏', value: 'lin' }] },
+        ],
+      }),
+      template: '<ProForm v-model="model" :fields="fields" />',
+    }), { attachTo: document.body })
+    try {
+      expect(wrapper.find('.ant-input-clear-icon').exists()).toBe(false)
+      expect(wrapper.find('.ant-select-clear').exists()).toBe(false)
+      expect(wrapper.get('input[type="password"]').element).toHaveProperty('value', 'hidden')
+      await wrapper.get('.ant-input-password-icon').trigger('click')
+      expect(wrapper.get('.ant-input-password input').attributes('type')).toBe('text')
+      expect((wrapper.get('textarea').element as HTMLTextAreaElement).value).toBe('备注')
+      await wrapper.get('.ant-select-selector').trigger('mousedown')
+      await vi.waitFor(() => expect(document.body.querySelector('.ant-select-dropdown')).toBeTruthy())
+      expect(document.body.querySelector('.ant-select-dropdown')?.textContent).toContain('林夏')
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   it('ProForm 支持校验、提交、重置以及保留配置以外的值', async () => {
     const wrapper = mount(defineComponent({
       components: { ProForm },

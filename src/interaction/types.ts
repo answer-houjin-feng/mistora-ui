@@ -28,6 +28,7 @@ export interface SpotlightProps {
   commands: readonly SpotlightCommand[]
   title?: string
   placeholder?: string
+  maxResults?: number
 }
 
 export type SortableGridKey = string | number

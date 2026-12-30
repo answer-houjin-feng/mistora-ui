@@ -17,7 +17,7 @@ export const performanceApi = {
     ['disabled', 'boolean', 'false', '禁用整个下拉框；单项禁用可设在 option 上。'],
     ['placeholder', 'string', '请选择或搜索', '无选中值时的输入提示。'],
     ['ariaLabel', 'string', '选择选项', '供读屏使用的控件名称。'],
-    ['listHeight / rowHeight', 'number', '240 / 36', '下拉列表最大高度和固定选项高度，单位为像素。'],
+    ['listHeight / rowHeight', 'number', '240 / 36', '下拉列表最大高度和固定选项高度，单位为像素。弹层按触发器定位，空间不足时向上翻转。'],
     ['overscan', 'number', '5', '可见区域前后额外挂载的选项数。'],
     ['@change', '(value: string | number, option: VirtualSelectOption) => void', '—', '用户确认选项时触发。'],
     ['#option', '{ option, selected, active }', '选项标签', '自定义选项内容，不改变固定行高。'],

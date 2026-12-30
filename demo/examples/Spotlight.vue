@@ -9,11 +9,15 @@ const commands = [
   { id: 'new', label: '新建项目', description: '创建项目草稿', keywords: ['new', 'project'] },
   { id: 'review', label: '查看待审批', description: '定位需要你确认的申请', keywords: ['review', 'approval'] },
   { id: 'recent', label: '最近查看', description: '继续处理上次打开的内容', keywords: ['recent'] },
+  { id: 'members', label: '成员目录', description: '查看项目成员与角色', keywords: ['members', 'team'] },
+  { id: 'settings', label: '项目设置', description: '调整可见范围与通知', keywords: ['settings'] },
 ]
 const outcomes: Record<string, string> = {
   new: '项目草稿 · 已创建空白草稿',
   review: '待审批 · 3 条申请需要确认',
   recent: '最近查看 · 品牌手册、季度复盘',
+  members: '成员目录 · 已打开成员列表',
+  settings: '项目设置 · 已打开设置页',
 }
 function execute(command: SpotlightCommand) {
   selection.value = outcomes[command.id]
@@ -24,7 +28,7 @@ function execute(command: SpotlightCommand) {
   <div class="command-desk">
     <button type="button" class="launch" @click="open = true"><span aria-hidden="true">⌕</span> 打开指令面板</button>
     <p role="status">{{ selection }}</p>
-    <Spotlight v-model:open="open" :commands="commands" @select="execute" />
+    <Spotlight v-model:open="open" :commands="commands" :max-results="3" @select="execute" />
   </div>
 </template>
 

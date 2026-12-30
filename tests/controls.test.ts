@@ -24,6 +24,83 @@ describe('Ant 主题适配', () => {
     wrapper.unmount()
   })
 
+  it('Select 浮层跟随最近 Provider 的模式、玻璃和实时模糊，并保留用户弹层属性', async () => {
+    const Example = defineComponent({
+      components: { MistProvider, Select },
+      setup() {
+        return {
+          dark: ref(true),
+          glass: ref(true),
+          blur: ref(12),
+          owner: ref<string>(),
+          other: ref<string>(),
+        }
+      },
+      template: `
+        <div>
+          <MistProvider :mode="dark ? 'dark' : 'light'" :glass="glass" :blur="blur">
+            <Select
+              v-model:value="owner"
+              popup-class-name="owner-menu"
+              :dropdown-style="{ zIndex: 2100, minWidth: '180px' }"
+              :options="[{ label: '林夏', value: 'lin' }]"
+            />
+          </MistProvider>
+          <MistProvider mode="light" :glass="false" :blur="4">
+            <Select v-model:value="other" :options="[{ label: '北屿', value: 'bei' }]" />
+          </MistProvider>
+        </div>`,
+    })
+    const wrapper = mount(Example, { attachTo: document.body })
+    try {
+      const selects = wrapper.findAll('.ant-select-selector')
+      await selects[0]!.trigger('mousedown')
+      await vi.waitFor(() => expect(document.body.querySelector('.owner-menu')).toBeTruthy())
+      const darkPopup = document.body.querySelector<HTMLElement>('.owner-menu')
+      expect(darkPopup?.className).toContain('mist-layer-dark')
+      expect(darkPopup?.className).not.toContain('mist-layer-solid')
+      expect(darkPopup?.style.getPropertyValue('--mist-blur')).toBe('12px')
+      expect(darkPopup?.style.zIndex).toBe('2100')
+      expect(darkPopup?.style.minWidth).toBe('180px')
+      expect(document.body.className).not.toContain('mist-layer')
+      expect(document.body.style.getPropertyValue('--mist-blur')).toBe('')
+
+      wrapper.vm.blur = 28
+      await vi.waitFor(() => expect(document.body.querySelector<HTMLElement>('.owner-menu')?.style.getPropertyValue('--mist-blur')).toBe('28px'))
+      wrapper.vm.glass = false
+      await vi.waitFor(() => expect(document.body.querySelector('.owner-menu')?.className).toContain('mist-layer-solid'))
+
+      await selects[1]!.trigger('mousedown')
+      await vi.waitFor(() => expect([...document.body.querySelectorAll('.ant-select-dropdown')].some(node => node.textContent?.includes('北屿'))).toBe(true))
+      const lightPopup = [...document.body.querySelectorAll<HTMLElement>('.ant-select-dropdown')].find(node => node.textContent?.includes('北屿'))
+      expect(lightPopup?.className).toContain('mist-layer-light')
+      expect(lightPopup?.className).toContain('mist-layer-solid')
+      expect(lightPopup?.style.getPropertyValue('--mist-blur')).toBe('0px')
+      expect(document.body.className).not.toContain('mist-layer')
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('没有 Provider 时 Select 浮层回退浅色主题且不污染 body', async () => {
+    const wrapper = mount(Select, {
+      attachTo: document.body,
+      attrs: { options: [{ label: '林夏', value: 'lin' }], 'aria-label': '负责人' },
+    })
+    try {
+      await wrapper.get('.ant-select-selector').trigger('mousedown')
+      await vi.waitFor(() => expect(document.body.querySelector('.ant-select-dropdown')).toBeTruthy())
+      const popup = document.body.querySelector<HTMLElement>('.ant-select-dropdown')
+      expect(popup?.className).toContain('mist-layer')
+      expect(popup?.className).toContain('mist-layer-light')
+      expect(popup?.style.getPropertyValue('--mist-blur')).toBe('20px')
+      expect(document.body.className).not.toContain('mist-layer')
+      expect(document.body.style.getPropertyValue('--mist-blur')).toBe('')
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   it('保留输入框的 v-model，并把弹层类合并进当前主题', async () => {
     const Example = defineComponent({
       components: { MistProvider, Input, Select },

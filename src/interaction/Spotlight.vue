@@ -30,10 +30,17 @@ const indexedCommands = computed(() => props.commands.map(command => ({
   text: normalize([command.label, command.description, command.group, ...(command.keywords ?? [])].join(' ')),
 })))
 const matches = computed(() => {
+  const raw = props.maxResults
+  if (raw != null && Number.isFinite(raw) && Math.floor(raw) <= 0) return []
+  const limit = raw == null || !Number.isFinite(raw) ? Number.POSITIVE_INFINITY : Math.floor(raw)
   const words = normalize(query.value).trim().split(/\s+/).filter(Boolean)
-  return indexedCommands.value
-    .filter(({ text }) => words.every(word => text.includes(word)))
-    .map(({ command }) => command)
+  const found: SpotlightCommand[] = []
+  for (const { command, text } of indexedCommands.value) {
+    if (!words.every(word => text.includes(word))) continue
+    found.push(command)
+    if (found.length >= limit) break
+  }
+  return found
 })
 const available = computed(() => matches.value.filter(command => !command.disabled))
 const optionId = (id: string) => `${listId}-${encodeURIComponent(id)}`
@@ -141,15 +148,15 @@ function onKeydown(event: KeyboardEvent) {
         role="combobox"
         aria-label="搜索指令"
         aria-autocomplete="list"
-        :aria-expanded="matches.length > 0"
-        :aria-controls="matches.length ? listId : undefined"
-        :aria-activedescendant="activeId === undefined ? undefined : optionId(activeId)"
+        :aria-expanded="open"
+        :aria-controls="listId"
+        :aria-activedescendant="activeId !== undefined && available.some(command => command.id === activeId) ? optionId(activeId) : undefined"
         :placeholder="placeholder"
         autocomplete="off"
         @keydown="onKeydown"
       >
     </div>
-    <ul v-if="matches.length" :id="listId" class="mist-spotlight-list" role="listbox" :aria-label="title">
+    <ul :id="listId" class="mist-spotlight-list" role="listbox" :aria-label="title">
       <li
         v-for="command in matches"
         :id="optionId(command.id)"
@@ -172,7 +179,7 @@ function onKeydown(event: KeyboardEvent) {
         </slot>
       </li>
     </ul>
-    <div v-else class="mist-spotlight-empty" role="status">
+    <div v-if="!matches.length" class="mist-spotlight-empty" role="status">
       <slot name="empty">未找到相关指令。试试其他关键词。</slot>
     </div>
     <div class="mist-spotlight-hints">

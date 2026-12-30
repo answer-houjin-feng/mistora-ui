@@ -1,6 +1,6 @@
 import { defineComponent, getCurrentInstance, h, mergeProps, normalizeClass, shallowRef } from 'vue'
-import type { Component, ComponentObjectPropsOptions, ComponentPublicInstance } from 'vue'
-import { useLayerClass } from '../surface'
+import type { Component, ComponentObjectPropsOptions, ComponentPublicInstance, CSSProperties } from 'vue'
+import { useLayerBlur, useLayerClass } from '../surface'
 
 type NativeComponent = new (...args: never[]) => { $props: object; $slots: object }
 type LayerProp = 'popupClassName' | 'overlayClassName' | 'wrapClassName' | 'rootClassName'
@@ -18,6 +18,15 @@ function runtimeProps(control: object): ComponentObjectPropsOptions | undefined 
   return props as ComponentObjectPropsOptions
 }
 
+function mergeDropdownStyle(style: unknown, blur: number): CSSProperties | CSSProperties[] {
+  // 当前 Ant Select 只把 dropdownStyle 写到浮层；popupStyle 不会进入这条路径。
+  const theme = { '--mist-blur': `${blur}px` } as CSSProperties
+  if (!style) return theme
+  if (Array.isArray(style)) return [...style as CSSProperties[], theme]
+  if (typeof style === 'object') return { ...(style as CSSProperties), ...theme }
+  return theme
+}
+
 export function adapt<T extends NativeComponent>(name: string, control: T, layerProp?: LayerProp): MistControl<T> {
   const className = `mist-control mist-${name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()}`
   const layerAttr = layerProp?.replace(/[A-Z]/g, char => `-${char.toLowerCase()}`)
@@ -29,6 +38,7 @@ export function adapt<T extends NativeComponent>(name: string, control: T, layer
     setup(_, { slots, expose }) {
       const native = shallowRef<InstanceType<T> | null>(null)
       const layer = layerProp ? useLayerClass() : null
+      const blur = name === 'Select' ? useLayerBlur() : null
       const instance = getCurrentInstance()
       expose(new Proxy({} as { native: InstanceType<T> | null }, {
         get(_target, key) {
@@ -46,8 +56,19 @@ export function adapt<T extends NativeComponent>(name: string, control: T, layer
         const passed = { ...instance?.vnode.props }
         const forwarded = mergeProps({ class: className }, passed, { ref: native })
         if (layerProp && layerAttr && layer) {
-          forwarded[layerProp] = normalizeClass([passed[layerProp], passed[layerAttr], layer.value])
+          forwarded[layerProp] = normalizeClass([
+            passed[layerProp],
+            passed[layerAttr],
+            // Ant Select 在 popupClassName 有值时会忽略已弃用的 dropdownClassName。
+            layerProp === 'popupClassName' ? passed.dropdownClassName : undefined,
+            layerProp === 'popupClassName' ? passed['dropdown-class-name'] : undefined,
+            layer.value,
+          ])
           delete forwarded[layerAttr]
+        }
+        if (blur) {
+          forwarded.dropdownStyle = mergeDropdownStyle(passed.dropdownStyle ?? passed['dropdown-style'], blur.value)
+          delete forwarded['dropdown-style']
         }
         return h(control as Component, forwarded, slots)
       }
